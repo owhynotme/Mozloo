@@ -2,29 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add('js');addEventListener('load',()=>{if(!window.observeReveals)document.documentElement.classList.remove('js')})</script>
+<script>document.documentElement.classList.add('js');addEventListener('load',()=>setTimeout(()=>{if(!window.observeReveals)document.documentElement.classList.remove('js')},3000))</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monday Report Builder | Example build | Mozloo</title>
 <meta name="description" content="Revenue, pipeline and product numbers are pulled from Stripe, HubSpot and the product database every Monday, summarised by AI and delivered to Slack and No">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=72dc1d32">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/img/mascot-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/mascot-32.png">
+<link rel="apple-touch-icon" href="../assets/img/mascot-180.png">
+<link rel="stylesheet" href="../assets/site.css?v=64710d13">
 </head>
 <body>
 
-<nav id="nav" aria-label="Main">
-  <div class="wrap nav-in">
-    <a href="../index.html" class="logo" aria-label="Mozloo home"><span class="logo-mark" aria-hidden="true">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V6l8 8 8-8v12"/></svg></span>Mozloo</a>
-    <div class="nav-links" id="navLinks">
-      <a href="../index.html">Home</a><a href="../services.html">Services</a><a href="../work.html">Work</a><a href="../index.html#pricing">Pricing</a><a href="../index.html#faq">FAQ</a>
-    </div>
-    <a href="#contact" class="btn btn-primary nav-cta">Book a free audit</a>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  </div>
-</nav>
+<div id="site-header"></div>
 
 <main>
 <section class="page-hero" style="padding-bottom:60px">
@@ -97,6 +89,7 @@
         <span class="eyebrow">Free automation audit</span>
         <h2 class="h2">Want one of these <br>for your business?</h2>
         <p class="lead">Tell us what is closest to what you need. We reply within one working day with a time for your free 30-minute audit.</p>
+        <div class="reach cta-reach"><a href="tel:+919599246994"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+91 95992 46994</a><a href="mailto:contact@mozloo.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg>contact@mozloo.com</a></div>
         <div class="cta-bot" aria-hidden="true"><div class="bot" data-bot></div></div>
       </div>
       <div>
@@ -120,19 +113,8 @@
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div style="max-width:320px"><a href="../index.html" class="logo"><span class="logo-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V6l8 8 8-8v12"/></svg></span>Mozloo</a>
-        <p style="color:var(--muted);font-size:14px;margin-top:14px">AI automation systems for teams in India and abroad.</p></div>
-      <div class="foot-cols">
-        <div><h5>Services</h5><a href="../services.html">All services</a><a href="../services/whatsapp-ai-assistant.html">WhatsApp AI Assistant</a><a href="../services/crm-automation.html">CRM Automation</a><a href="../services/shopify-automation.html">Shopify Store Automation</a><a href="../services/invoice-processing.html">Invoice &amp; Document Processing</a></div>
-        <div><h5>Company</h5><a href="../work.html">Work</a><a href="../services/automation-audit.html">Automation audit</a><a href="../index.html#pricing">Pricing</a><a href="#contact">Contact</a></div>
-      </div>
-    </div>
-    <div class="copy"><span>© <span class="yr"></span> Mozloo. All rights reserved.</span><span>WhatsApp · HubSpot · Zoho · Tally · Shopify · OpenAI</span></div>
-  </div>
-</footer>
-<script src="../assets/site.js?v=72dc1d32"></script>
+<div id="site-footer"></div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="../assets/layout.js" data-root="../" data-site="../assets/site.js?v=64710d13"></script>
 </body>
 </html>

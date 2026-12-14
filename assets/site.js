@@ -7,10 +7,13 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const nav = $('#nav');
 if (nav) {
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), {passive:true});
-  $('#burger').onclick = () => { const o = nav.classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); };
-  $$('#navLinks a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); $('#burger').setAttribute('aria-expanded', false); }));
-  const page = location.pathname.split('/').pop() || 'index.html';
-  $$('#navLinks a').forEach(a => { if (a.getAttribute('href') === page) a.setAttribute('aria-current', 'page'); });
+  const burger = $('#burger'), menu = (o) => { nav.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); document.documentElement.style.overflow = o ? 'hidden' : ''; };
+  burger.onclick = () => menu(!nav.classList.contains('open'));
+  $$('#mmenu a').forEach(a => a.addEventListener('click', () => menu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); burger.focus(); } });
+  addEventListener('resize', () => { if (innerWidth > 900) menu(false); });
+  const here = location.pathname.replace(/index\.html$/, ''), sec = here.match(/\/(services|work)\//); // detail pages light up their section
+  $$('#navLinks a, .mm-links a').forEach(a => { const p = a.pathname.replace(/index\.html$/, ''); if (!a.hash && (p === here || (sec && p.endsWith('/' + sec[1] + '.html')))) a.setAttribute('aria-current', 'page'); });
 }
 
 /* ---------- contact form (no backend yet: validates and confirms locally) ---------- */
@@ -327,7 +330,7 @@ if (feats.length) {
 const runLog = $('#runLog');
 if (runLog) {
   const EV = [['lead-intake-to-crm','ok','ok'],['invoice-to-tally','err','alerted'],['invoice-to-tally','warn','retry 1/3'],['lead-intake-to-crm','ok','ok'],['invoice-to-tally','ok','dedupe · ok'],['cod-confirm-whatsapp','ok','ok'],['weekly-report','ok','sent']];
-  const MINI = `<svg viewBox="480 500 600 550" aria-hidden="true">${BOT_SVG}</svg>`;
+  const MINI = '<img src="assets/img/mascot-64.png" alt="Mozloo" width="22" height="22">';
   const CHAT = [['them','Hi, our invoicing is still manual and it eats the week. Can you take a look?'],['us','Yes. Send the current process over and we will map it on a call. Tuesday 10:30?'],['them','Sounds good, let us do it.'],['done','✓ call booked · Tue 10:30']];
   let k = 0, sec = 9 * 3600 + 41 * 60, prog = 0, step = 0, seen = false;
   new IntersectionObserver(([e]) => seen = e.isIntersecting).observe($('#handover'));
@@ -349,7 +352,7 @@ if (runLog) {
     if (step < CHAT.length) {
       const [who, txt] = CHAT[step];
       chat.insertAdjacentHTML('beforeend', who === 'done' ? `<span class="booked">${txt}</span>`
-        : `<div class="msg ${who === 'us' ? 'us' : ''}"><span class="av ${who === 'us' ? 'bot' : ''}">${who === 'us' ? MINI : 'P'}</span><p>${txt}</p></div>`);
+        : `<div class="msg ${who === 'us' ? 'us' : ''}"><span class="av ${who === 'us' ? 'me' : ''}">${who === 'us' ? MINI : 'P'}</span><p>${txt}</p></div>`);
     }
     step = (step + 1) % (CHAT.length + 2); // two quiet beats before the conversation restarts
   };
@@ -397,3 +400,244 @@ if (catStage) {
   addEventListener('resize', () => { scaleCat(); animCat(); }); addEventListener('scroll', () => requestAnimationFrame(animCat), {passive:true});
   scaleCat(); animCat();
 }
+
+/* ---------- Work hero: one build running end to end, from trigger to finished outcome ---------- */
+const wcase = $('#wcase');
+if (wcase) (() => {
+  const TOOL = { WhatsApp: '#25D366', Claude: '#D97757', 'Google Calendar': '#4285F4', 'Google Sheets': '#0F9D58', Shopify: '#95BF47', OpenAI: '#10A37F', Gmail: '#EA4335', Rules: '#FBBF24', Tally: '#2563EB' };
+  const CASES = [
+    { tab: 'Clinic', name: 'clinic-whatsapp-assistant', done: 'Appointment booked', secs: 38, kpi: ['No-shows', '22%', '9%'],
+      steps: [['Patient messages', 'WhatsApp', '“Any slot Thursday?”'], ['AI reads the intent', 'Claude', 'booking · new patient'], ['Finds a free slot', 'Google Calendar', 'Thu 11:30 · Dr Mehta'],
+        ['Confirms and sets reminder', 'WhatsApp', 'reminder · 24 h before'], ['Logs the patient', 'Google Sheets', 'row 1,482 added']] },
+    { tab: 'D2C store', name: 'd2c-cod-confirmation', done: 'COD order confirmed', secs: 52, kpi: ['RTO rate', '28%', '14%'],
+      steps: [['New COD order', 'Shopify', '#10241 · ₹2,890'], ['AI risk check', 'OpenAI', 'fake-COD score 0.08'], ['Confirms on WhatsApp', 'WhatsApp', 'customer replied “Yes”'],
+        ['Tags and ships', 'Shopify', 'tag: confirmed'], ['Logs the order', 'Google Sheets', 'row 3,210 added']] },
+    { tab: 'CA firm', name: 'invoice-to-tally', done: 'Invoice posted', secs: 41, kpi: ['Entry time', '6 min', '0 min'],
+      steps: [['Invoice arrives', 'Gmail', 'INV-2207 · Kite Logistics'], ['AI extracts the fields', 'OpenAI', 'GSTIN · 4 line items'], ['GST and PO check', 'Rules', 'PO-118 matched'],
+        ['Partner approves', 'WhatsApp', 'one-tap “Approve”'], ['Posted to the books', 'Tally', 'voucher 5521']] },
+  ];
+  const X = [46, 152, 258, 364, 470];
+  wcase.innerHTML = `<div class="mac-bar"><span class="tl" aria-hidden="true"><i></i><i></i><i></i></span><b class="mono" id="wcName"></b><span class="wc-state mono" id="wcState"></span></div>
+    <div class="wc-tabs" role="tablist">${CASES.map((c, i) => `<button role="tab" data-i="${i}" aria-selected="${!i}">${c.tab}</button>`).join('')}</div>
+    <svg class="wc-pipe" viewBox="0 0 516 96" aria-hidden="true"><path class="oe" d="M46,36 H470"/><g id="wcNodes"></g><circle class="wc-dot" id="wcDot" cx="0" cy="36" r="5"/></svg>
+    <div class="wc-steps" id="wcSteps"></div>
+    <div class="wc-prog"><div class="wc-bar"><i id="wcBar"></i></div><span class="mono" id="wcProg"></span></div>
+    <div class="wc-done" id="wcDone"></div>`;
+  let ci = 0, si = -1, auto = true, timer;
+  const ini = t => t.split(' ').map(w => w[0]).join('').slice(0, 2);
+  const paint = () => {
+    const c = CASES[ci];
+    $('#wcName').textContent = 'run · ' + c.name;
+    const st = si >= c.steps.length ? 'done' : si < 0 ? 'idle' : 'run';
+    $('#wcState').className = 'wc-state mono ' + st; $('#wcState').textContent = st === 'done' ? '✓ completed' : st === 'run' ? 'running' : 'queued';
+    $('#wcNodes').innerHTML = c.steps.map(([, t], i) => `<g class="wc-n ${i < si ? 'ok' : i === si ? 'on' : ''}"><circle cx="${X[i]}" cy="36" r="20" style="--c:${TOOL[t]}"/>
+      <text x="${X[i]}" y="40.5" text-anchor="middle" class="wc-ini">${ini(t)}</text><text x="${X[i]}" y="80" text-anchor="middle" class="wc-tl">${t}</text></g>`).join('');
+    $('#wcDot').style.transform = `translateX(${X[Math.max(0, Math.min(si, 4))]}px)`;
+    $('#wcSteps').innerHTML = c.steps.map(([n, t, d], i) => `<div class="wc-s ${i < si ? 'ok' : i === si ? 'on' : ''}"><span class="wc-ic"></span>
+      <div><b>${n}</b><small class="mono">${i <= si ? d : 'waiting'}</small></div><span class="wc-t mono">${i < si ? (0.4 + ((i * 7 + ci * 3) % 9) / 10).toFixed(1) + ' s' : i === si ? '…' : ''}</span></div>`).join('');
+    const n = Math.max(0, Math.min(si, c.steps.length));
+    $('#wcBar').style.width = (n / c.steps.length * 100) + '%';
+    $('#wcProg').textContent = `${n} of ${c.steps.length} steps`;
+    $('#wcDone').className = 'wc-done' + (st === 'done' ? ' show' : '');
+    $('#wcDone').innerHTML = `<span class="wc-check">✓</span><div><b>${c.done} in ${c.secs} s</b><small>end to end, no one touched it</small></div>
+      <div class="wc-kpi"><small>${c.kpi[0]}</small><b><s>${c.kpi[1]}</s> → ${c.kpi[2]}</b></div>`;
+  };
+  const pick = i => { ci = i; si = -1; $$('.wc-tabs button').forEach(b => b.setAttribute('aria-selected', +b.dataset.i === i)); paint(); };
+  const tick = () => {
+    const c = CASES[ci];
+    if (si >= c.steps.length) { if (auto) pick((ci + 1) % CASES.length); else { si = -1; paint(); } return; }
+    si++; paint();
+    if (si >= c.steps.length) { clearInterval(timer); setTimeout(() => { tick(); timer = setInterval(tick, 1100); }, 3200); } // hold on the finished result
+  };
+  $$('.wc-tabs button').forEach(b => b.onclick = () => { auto = false; pick(+b.dataset.i); });
+  pick(0);
+  if (reduce) { si = CASES[0].steps.length; paint(); } else timer = setInterval(tick, 1100);
+})();
+
+/* ---------- live workflow console (Services): pick a process, watch each step run ---------- */
+if ($('#ctabs')) (() => {
+const WF = [
+  {id:'leads', tab:'Leads', name:'lead-qualification', out:'Response 4 hours → 8 minutes', mins:6, steps:[
+    ['↘','New inquiry','Website form · WhatsApp'],['✦','AI scores and enriches','fit 0–100 · company data',1],['#','Routed in Slack','to the right rep'],['◆','CRM updated','HubSpot · Zoho']]},
+  {id:'invoices', tab:'Invoices', name:'invoice-processing', out:'Manual entry eliminated', mins:9, steps:[
+    ['↘','Invoice arrives','Gmail · upload'],['✦','AI extracts data','vendor · GST · line items',1],['✓','Validated','PO match · approval in Slack'],['₹','Posted to books','QuickBooks · Xero · Tally']]},
+  {id:'onboarding', tab:'Onboarding', name:'client-onboarding', out:'Onboarding 3 days → 4 hours', mins:45, steps:[
+    ['✍','Contract signed','e-sign webhook'],['✉','Welcome email','personalised'],['#','Slack channel and board','Notion · Asana'],['◷','Kickoff booked','calendar invite']]},
+  {id:'collections', tab:'Collections', name:'payment-reminders', out:'Collection rate up 35%', mins:15, steps:[
+    ['!','Overdue invoice detected','daily check'],['✦','Personalised email sequence','tone by days overdue',1],['☏','Phone escalation, day 7','WhatsApp · call task'],['◆','Finance alerted','Slack summary']]},
+  {id:'reporting', tab:'Reporting', name:'weekly-report', out:'4 hrs/week saved on reporting', mins:240, steps:[
+    ['◷','Every Monday, 8 am','scheduled trigger'],['⇣','Stripe, HubSpot, database','pulled automatically'],['✦','Formatted report','AI summary of changes',1],['➚','Sent and archived','email · Notion']]},
+  {id:'support', tab:'Support', name:'ticket-triage', out:'First response hours → seconds', mins:12, steps:[
+    ['↘','Ticket received','email · WhatsApp · chat'],['✦','AI classifies urgency','P1–P4 · topic',1],['→','Routed to the right person','by skill and load'],['✓','Auto-reply and task','acknowledged instantly']]},
+];
+let cur = 0, stepI = -1, timer, runs = 1284, rec = 3, hrs = 17.5;
+const tabs = $('#ctabs');
+WF.forEach((w, i) => {
+  const b = document.createElement('button');
+  b.className = 'tab'; b.role = 'tab'; b.textContent = w.tab; b.setAttribute('aria-selected', i === 0);
+  b.onclick = () => selectWF(i);
+  tabs.appendChild(b);
+});
+function renderFlow() {
+  const w = WF[cur];
+  $('#wfName').textContent = w.name; $('#wfOut').textContent = w.out;
+  $('#flow').innerHTML = w.steps.map(([ic, t, s, ai]) =>
+    `<div class="node${ai ? ' ai' : ''}"><span class="ic">${ic}</span><div><div class="t">${t}</div><div class="s">${s}</div></div><span class="st mono">idle</span></div>`).join('');
+}
+function now() { return new Date().toTimeString().slice(0, 8); }
+function log(msg, cls, lab) {
+  const el = $('#log'), r = document.createElement('div');
+  r.className = 'log-row';
+  r.innerHTML = `<span class="time">${now()}</span><span>${msg}</span><span class="badge ${cls}">${lab}</span>`;
+  el.prepend(r);
+  while (el.children.length > 9) el.lastChild.remove();
+}
+function tick() {
+  const w = WF[cur], nodes = $$('#flow .node');
+  if (stepI >= 0 && nodes[stepI]) { nodes[stepI].classList.remove('active'); nodes[stepI].classList.add('done'); nodes[stepI].querySelector('.st').textContent = 'ok'; }
+  stepI++;
+  if (stepI >= nodes.length) {
+    runs++; hrs += w.mins / 60;
+    log(`${w.name} · run complete`, 'b-ok', 'ok');
+    updStats();
+    stepI = -1;
+    setTimeout(() => nodes.forEach(n => { n.classList.remove('done'); n.querySelector('.st').textContent = 'idle'; }), 500);
+    return;
+  }
+  const n = nodes[stepI], [, t, , ai] = w.steps[stepI];
+  n.classList.add('active'); n.querySelector('.st').textContent = 'running';
+  if (Math.random() < 0.08) { rec++; log(`${t.toLowerCase()} · retry 1/3`, 'b-retry', 'retried'); updStats(); }
+  else log(t.toLowerCase(), ai ? 'b-ai' : (/approval|validated/i.test(w.steps[stepI][2]) ? 'b-wait' : 'b-ok'), ai ? 'ai' : 'ok');
+}
+function updStats() {
+  $('#sRuns').textContent = runs.toLocaleString(); $('#sErr').textContent = rec; $('#sHrs').textContent = hrs.toFixed(1);
+  $('#runCount').textContent = runs.toLocaleString() + ' runs';
+}
+function selectWF(i) {
+  cur = i; stepI = -1;
+  $$('#ctabs .tab').forEach((b, j) => b.setAttribute('aria-selected', j === i));
+  renderFlow(); log(`switched to ${WF[i].name}`, 'b-ai', 'live');
+}
+renderFlow(); updStats();
+for (let k = 0; k < 4; k++) log(['webhook received', 'ai extract · small model', 'crm upsert', 'notify · slack'][k], k === 1 ? 'b-ai' : 'b-ok', k === 1 ? 'ai' : 'ok');
+timer = setInterval(tick, reduce ? 2400 : 1100);
+// rotate processes automatically until the user picks one
+let auto = setInterval(() => selectWF((cur + 1) % WF.length), 9000);
+tabs.addEventListener('click', () => clearInterval(auto), {once:true});
+
+})();
+
+/* ---------- operations dashboard (Home): client portal -> workflow layer -> data and monitoring ---------- */
+const ops = $('#ops');
+if (ops) (() => {
+  const B = window.BRANDS || {};
+  // a brand mark as a nested svg; falls back to a lime spark for steps with no brand (AI, router)
+  const ic = (k, x, y, s = 18) => { const b = B[k], fill = b ? (b.c === '#2a2a31' ? '#fff' : b.c) : '#C6F31F';
+    const d = b ? b.p : k === 'router' ? 'M6 3v6a6 6 0 0 0 6 6h0a6 6 0 0 0 6-6V3 M12 15v6 M3 6l3-3 3 3 M15 6l3-3 3 3' : 'M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z';
+    return `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 24 24"><path d="${d}" ${b || k !== 'router' ? `fill="${fill}"` : 'fill="none" stroke="#C6F31F" stroke-width="2" stroke-linecap="round"'}/></svg>`; };
+  const SETS = [
+    { tab: 'Invoices', title: 'Review queue', unit: '₹', col: 'INVOICE', who: 'VENDOR', ok: 'POSTED', id: n => 'INV-' + n, base: 2041,
+      vendors: ['Sharma Traders', 'Kite Logistics', 'Nova Print', 'Apex Steel', 'Blue Leaf'], amt: [8400, 52500, 12900, 31250, 6400],
+      nodes: [['gmail', 'Invoice in', 'email · upload'], ['ai', 'AI extract', 'vendor · gst · lines'], ['router', 'Router', '3 routes'], ['airtable', 'Airtable', 'record upsert'], ['googlesheets', 'Ledger', 'books row'], ['whatsapp', 'Approval', 'ping finance']],
+      runs: ['invoice-intake', 'record-upsert', 'ledger-post', 'approval-ping'] },
+    { tab: 'Leads', title: 'New leads', unit: '', col: 'LEAD', who: 'SOURCE', ok: 'ROUTED', id: n => 'LD-' + n, base: 881,
+      vendors: ['WhatsApp', 'Website form', 'Instagram', 'WhatsApp', 'Referral'], amt: [86, 72, 64, 91, 58], score: 1,
+      nodes: [['whatsapp', 'New enquiry', 'whatsapp · form'], ['ai', 'AI score', 'fit 0–100'], ['router', 'Router', 'by score'], ['hubspot', 'HubSpot', 'create deal'], ['gmail', 'Reply', 'brochure email'], ['googlecalendar', 'Calendar', 'book call']],
+      runs: ['lead-intake', 'ai-score', 'deal-create', 'call-booked'] },
+    { tab: 'Orders', title: 'Order queue', unit: '₹', col: 'ORDER', who: 'PAYMENT', ok: 'CONFIRMED', id: n => '#' + n, base: 10241,
+      vendors: ['COD', 'Prepaid', 'COD', 'COD', 'Prepaid'], amt: [1499, 2890, 799, 3450, 1199],
+      nodes: [['shopify', 'New order', 'shopify webhook'], ['ai', 'AI risk check', 'fake-COD score'], ['router', 'Router', '3 routes'], ['whatsapp', 'WhatsApp', 'COD confirm'], ['googlesheets', 'Order log', 'sheet row'], ['razorpay', 'Razorpay', 'prepaid link']],
+      runs: ['order-intake', 'cod-confirm', 'order-log', 'pay-link'] },
+    { tab: 'Support', title: 'Ticket queue', unit: '', col: 'TICKET', who: 'CHANNEL', ok: 'ANSWERED', id: n => 'TCK-' + n, base: 311,
+      vendors: ['Email', 'WhatsApp', 'Email', 'Chat', 'WhatsApp'], amt: [1, 2, 1, 3, 2], prio: 1,
+      nodes: [['gmail', 'Ticket in', 'email · whatsapp'], ['ai', 'AI triage', 'urgency · topic'], ['router', 'Router', 'P1–P4'], ['notion', 'Notion', 'docs answer'], ['whatsapp', 'Reply', 'drafted reply'], ['postgresql', 'Postgres', 'ticket log']],
+      runs: ['ticket-intake', 'ai-triage', 'kb-answer', 'reply-sent'] },
+  ];
+  ops.innerHTML = `<div class="mac-bar"><span class="tl" aria-hidden="true"><i></i><i></i><i></i></span><b class="mono">operations-system</b>
+      <div class="ops-tabs" role="tablist">${SETS.map((s, i) => `<button role="tab" aria-selected="${!i}" data-i="${i}">${s.tab}</button>`).join('')}</div>
+      <span class="ops-health mono">Production · all healthy</span></div>
+    <div class="ops-grid">
+      <section class="ops-col"><header class="mono"><span>Custom front end</span><span>client portal</span></header>
+        <div class="ops-in"><h4 id="opsTitle"></h4>
+          <div class="ops-kpi"><div><small>Queued</small><b class="mono" id="kQ">0</b></div><div><small>Processed</small><b class="mono" id="kP">0</b></div><div><small>Total</small><b class="mono" id="kT">0</b></div></div>
+          <div class="ops-th mono"><span id="thA"></span><span id="thB"></span><span>Status</span><span id="thC"></span></div>
+          <div class="ops-rows" id="opsRows"></div>
+          <p class="ops-foot mono" id="opsCount"></p></div></section>
+      <section class="ops-col ops-mid"><header class="mono"><span>Workflow layer</span><span>runs on your server</span></header>
+        <svg class="ops-flow" viewBox="0 0 420 400" id="opsFlow" aria-hidden="true"></svg>
+        <div class="ops-stack mono"><span>built with</span><b>Python</b><b>OpenAI</b><b>Webhooks</b><b>Postgres</b></div></section>
+      <section class="ops-col"><header class="mono"><span>Data and monitoring</span><span>records · runs</span></header>
+        <div class="ops-in"><div class="ops-sub mono"><span>records · <span id="recName"></span></span><span id="recN"></span></div>
+          <svg class="ops-spark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path id="sparkA" class="sa"/><path id="sparkL" class="sl"/><circle id="sparkD" r="4"/></svg>
+          <div class="ops-recs" id="opsRecs"></div>
+          <div class="ops-sub mono"><span>runs · last 24h</span><span id="runN"></span></div>
+          <div class="ops-runs mono" id="opsRuns"></div>
+          <p class="ops-foot mono"><span class="otag al">alerted</span> routes to the team <span style="margin-left:auto">auto-retry · 3x</span></p></div></section>
+    </div>
+`;
+
+  // workflow graph: left column in -> AI -> router, router fans out to three tools on the right
+  const N = [[30, 46], [30, 174], [30, 302], [250, 56], [250, 174], [250, 292]], W = 150, H = 54;
+  const E = ['M0,73 C16,73 14,73 30,73', 'M105,100 V174', 'M105,228 V302', 'M180,329 C222,329 208,83 250,83', 'M180,329 C222,329 208,201 250,201', 'M180,329 C215,329 215,319 250,319', 'M400,83 H420', 'M400,201 H420'];
+  const flow = $('#opsFlow');
+  const drawFlow = s => {
+    flow.innerHTML = `<defs><pattern id="opsDots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="rgba(255,255,255,.07)"/></pattern></defs><rect width="420" height="400" fill="url(#opsDots)"/>`
+      + E.map((d, i) => `<path class="oe" d="${d}"/><circle class="op" r="3.5"><animateMotion dur="${1.6 + i * .15}s" begin="${(i * .23).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`).join('')
+      + s.nodes.map(([k, t, sub], i) => { const [x, y] = N[i]; return `<g class="on" data-n="${i}"><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="11"/>${ic(k, x + 12, y + 10)}
+        <text x="${x + 38}" y="${y + 24}" class="ot">${t}</text><text x="${x + 13}" y="${y + 43}" class="os">${sub}</text></g>`; }).join('');
+  };
+
+  let cur = 0, seq = 0, processed = 0, total = 0, runs = 13, rows = [], sec = 7 * 60 + 8;
+  const fmt = v => SETS[cur].unit === '₹' ? '₹' + v.toLocaleString('en-IN') : SETS[cur].score ? 'score ' + v : SETS[cur].prio ? 'P' + v : String(v);
+  const ts = () => { sec += 6; return [0, (sec / 60 | 0) % 60, sec % 60].map(x => String(x).padStart(2, '0')).join(':'); };
+  const drawRows = () => {
+    const s = SETS[cur];
+    $('#opsRows').innerHTML = rows.map(r => `<div class="ops-row ${r.st}"><span class="mono">${r.id}</span><span class="ops-v">${r.v}</span>
+      <span class="otag ${r.st === 'done' ? 'ok' : r.st === 'run' ? 'run' : 'q'}">${r.st === 'done' ? s.ok : r.st === 'run' ? 'RUNNING' : 'QUEUED'}</span><span class="mono ops-amt">${fmt(r.a)}</span></div>`).join('');
+    $('#kQ').textContent = rows.filter(r => r.st !== 'done').length; $('#kP').textContent = processed;
+    $('#kT').textContent = s.unit === '₹' ? '₹' + total.toLocaleString('en-IN') : processed;
+    $('#opsCount').textContent = `${rows.length} of ${processed + rows.filter(r => r.st !== 'done').length} ${s.col.toLowerCase()}s`;
+    $('#opsRecs').innerHTML = rows.filter(r => r.st === 'done').slice(0, 3).map((r, i) => `<div class="${i ? '' : 'hot'}"><span>${r.id}</span><i style="width:${30 + (r.a * 7) % 50}%"></i><b>${fmt(r.a)}</b></div>`).join('');
+    $('#recN').textContent = processed + ' today';
+  };
+  const addRun = (name, slow) => {
+    runs++; const al = slow && Math.random() < .35;
+    $('#opsRuns').insertAdjacentHTML('afterbegin', `<div><time>${ts()}</time><span>${name}</span><em class="otag ${al ? 'al' : 'ok'}">${al ? 'alerted' : 'ok'}</em><small>${al ? '8.0' : (0.7 + Math.random()).toFixed(1)}s</small></div>`);
+    while ($('#opsRuns').children.length > 5) $('#opsRuns').lastChild.remove();
+    $('#runN').textContent = runs + ' runs';
+  };
+  // sparkline: a gentle random walk that creeps up as runs land
+  let pts = Array.from({ length: 24 }, (_, i) => 38 - i * .6 + Math.sin(i * 1.3) * 5);
+  const spark = () => { const d = pts.map((y, i) => `${(i / 23 * 300).toFixed(1)},${y.toFixed(1)}`).join(' L');
+    $('#sparkL').setAttribute('d', 'M' + d); $('#sparkA').setAttribute('d', `M0,60 L${d} L300,60 Z`); $('#sparkD').setAttribute('cx', 300); $('#sparkD').setAttribute('cy', pts[23]); };
+  const pick = i => {
+    cur = i; const s = SETS[i]; seq = 0; processed = 0; total = 0; runs = 13;
+    $$('.ops-tabs button').forEach(b => b.setAttribute('aria-selected', +b.dataset.i === i));
+    $('#opsTitle').textContent = s.title; $('#thA').textContent = s.col; $('#thB').textContent = s.who; $('#thC').textContent = s.unit === '₹' ? 'AMOUNT' : s.score ? 'SCORE' : 'PRIORITY';
+    $('#recName').textContent = s.col.toLowerCase() + 's'; 
+    rows = s.vendors.map((v, k) => ({ id: s.id(s.base - k), v, a: s.amt[k], st: k ? 'done' : 'q' }));
+    rows.slice(1).forEach(r => { processed++; total += r.a; });
+    $('#opsRuns').innerHTML = ''; s.runs.forEach((r, k) => addRun(r, k === 2)); runs = 13; $('#runN').textContent = '13 runs';
+    drawFlow(s); drawRows(); spark();
+  };
+  // one run: the queued row starts, each node lights in turn, the row is posted and logged
+  const step = () => {
+    const s = SETS[cur], q = rows.find(r => r.st === 'q');
+    if (q) { q.st = 'run'; drawRows(); }
+    const ns = $$('#opsFlow .on'), path = [0, 1, 2, 3 + (seq % 3)];
+    path.forEach((n, k) => setTimeout(() => { ns.forEach(g => g.classList.toggle('lit', +g.dataset.n === n)); }, k * 380));
+    setTimeout(() => {
+      ns.forEach(g => g.classList.remove('lit'));
+      if (q) { q.st = 'done'; processed++; total += q.a; }
+      const k = rows.length ? s.base + ++seq : 0, nv = s.vendors[seq % s.vendors.length], na = s.amt[(seq * 3) % s.amt.length] + (s.unit === '₹' ? seq * 130 : 0);
+      rows.unshift({ id: s.id(k), v: nv, a: s.score ? Math.min(99, na) : s.prio ? na : na, st: 'q' }); rows.length = 5;
+      addRun(s.runs[seq % s.runs.length], seq % 4 === 2);
+      pts = [...pts.slice(1), Math.max(6, pts[23] - 1.2 + (Math.random() - .5) * 8)]; spark(); drawRows();
+    }, 1700);
+  };
+  pick(0);
+  $$('.ops-tabs button').forEach(b => b.onclick = () => { auto = false; pick(+b.dataset.i); });
+  let auto = true, seen = false, beats = 0;
+  new IntersectionObserver(([e]) => seen = e.isIntersecting).observe(ops);
+  if (!reduce) setInterval(() => { if (!seen) return; step(); if (auto && ++beats % 5 === 0) pick((cur + 1) % SETS.length); }, 2400);
+})();

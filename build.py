@@ -396,29 +396,21 @@ def head(p, title, desc):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add('js');addEventListener('load',()=>{{if(!window.observeReveals)document.documentElement.classList.remove('js')}})</script>
+<script>document.documentElement.classList.add('js');addEventListener('load',()=>setTimeout(()=>{{if(!window.observeReveals)document.documentElement.classList.remove('js')}},3000))</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="64x64" href="{p}assets/img/mascot-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="{p}assets/img/mascot-32.png">
+<link rel="apple-touch-icon" href="{p}assets/img/mascot-180.png">
 <link rel="stylesheet" href="{p}assets/site.css">
 </head>
 <body>
 
-<nav id="nav" aria-label="Main">
-  <div class="wrap nav-in">
-    <a href="{p}index.html" class="logo" aria-label="Mozloo home"><span class="logo-mark" aria-hidden="true">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V6l8 8 8-8v12"/></svg></span>Mozloo</a>
-    <div class="nav-links" id="navLinks">
-      <a href="{p}index.html">Home</a><a href="{p}services.html">Services</a><a href="{p}work.html">Work</a><a href="{p}index.html#pricing">Pricing</a><a href="{p}index.html#faq">FAQ</a>
-    </div>
-    <a href="#contact" class="btn btn-primary nav-cta">Book a free audit</a>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  </div>
-</nav>
+<div id="site-header"></div>
 '''
 
 def contact(eyebrow, h2, lead, options):
@@ -431,6 +423,7 @@ def contact(eyebrow, h2, lead, options):
         <span class="eyebrow">{eyebrow}</span>
         <h2 class="h2">{h2}</h2>
         <p class="lead">{lead}</p>
+        <div class="reach cta-reach"><a href="tel:+919599246994"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+91 95992 46994</a><a href="mailto:contact@mozloo.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg>contact@mozloo.com</a></div>
         <div class="cta-bot" aria-hidden="true"><div class="bot" data-bot></div></div>
       </div>
       <div>
@@ -455,23 +448,11 @@ def contact(eyebrow, h2, lead, options):
 '''
 
 def foot(p):
-    svc_links = ''.join(f'<a href="{p}services/{s["slug"]}.html">{E(s["name"])}</a>' for s in SERVICES[:4])
     return f'''</main>
 
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div style="max-width:320px"><a href="{p}index.html" class="logo"><span class="logo-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V6l8 8 8-8v12"/></svg></span>Mozloo</a>
-        <p style="color:var(--muted);font-size:14px;margin-top:14px">AI automation systems for teams in India and abroad.</p></div>
-      <div class="foot-cols">
-        <div><h5>Services</h5><a href="{p}services.html">All services</a>{svc_links}</div>
-        <div><h5>Company</h5><a href="{p}work.html">Work</a><a href="{p}services/automation-audit.html">Automation audit</a><a href="{p}index.html#pricing">Pricing</a><a href="#contact">Contact</a></div>
-      </div>
-    </div>
-    <div class="copy"><span>© <span class="yr"></span> Mozloo. All rights reserved.</span><span>WhatsApp · HubSpot · Zoho · Tally · Shopify · OpenAI</span></div>
-  </div>
-</footer>
-<script src="{p}assets/site.js"></script>
+<div id="site-footer"></div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="{p}assets/layout.js" data-root="{p}" data-site="{p}assets/site.js"></script>
 </body>
 </html>
 '''
@@ -704,7 +685,7 @@ if __name__ == '__main__':
     put('work.html', 'WHIRE', work_hire())
     # stamp a content hash on the shared CSS/JS links so browsers never serve a stale copy
     import glob, hashlib
-    ver = hashlib.md5(open('assets/site.css', 'rb').read() + open('assets/site.js', 'rb').read()).hexdigest()[:8]
+    ver = hashlib.md5(b''.join(open(x, 'rb').read() for x in ['assets/site.css', 'assets/site.js', 'assets/layout.js', 'partials/header.html', 'partials/footer.html'])).hexdigest()[:8]
     for f in ['index.html', 'services.html', 'work.html'] + glob.glob('services/*.html') + glob.glob('work/*.html'):
         t = open(f).read()
         open(f, 'w').write(re.sub(r'(assets/site\.(?:css|js))(\?v=\w+)?"', rf'\1?v={ver}"', t))
