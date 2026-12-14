@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');addEventListener('load',()=>{if(!window.observeReveals)document.documentElement.classList.remove('js')})</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice &amp; Receipt Extraction to Tally | Example build | Mozloo</title>
+<meta name="description" content="Vendor invoices from email and WhatsApp are read by AI, checked for GST and totals, approved in Slack when unclear, and posted to Tally with a link to the ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=72dc1d32">
+</head>
+<body>
+
+<nav id="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a href="../index.html" class="logo" aria-label="Mozloo home"><span class="logo-mark" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V6l8 8 8-8v12"/></svg></span>Mozloo</a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html">Home</a><a href="../services.html">Services</a><a href="../work.html">Work</a><a href="../index.html#pricing">Pricing</a><a href="../index.html#faq">FAQ</a>
+    </div>
+    <a href="#contact" class="btn btn-primary nav-cta">Book a free audit</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</nav>
+
+<main>
+<section class="page-hero" style="padding-bottom:60px">
+  <div class="glow-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../work.html">Work</a><span aria-hidden="true">/</span><span>Example build</span></nav>
+    <span class="eyebrow" style="margin-top:26px">Example build · Finance · Accounting firm</span>
+    <h1 style="max-width:980px">Invoice &amp; Receipt Extraction to Tally: <span class="grad">From inbox to ledger without typing.</span></h1>
+    <p class="lead" style="max-width:760px">Vendor invoices from email and WhatsApp are read by AI, checked for GST and totals, approved in Slack when unclear, and posted to Tally with a link to the original.</p>
+    <div class="chips"><span>Gmail</span><span>OpenAI Vision</span><span>Tally</span><span>Slack</span><span>Google Drive</span></div>
+    <div class="case-meta reveal">
+      <div><small>Result</small><b>Under 90 s per invoice</b></div>
+      <div><small>Build time</small><b>3 weeks</b></div>
+      <div><small>Industry</small><b>Finance</b></div>
+      <div><small>Status</small><b>Example build</b></div>
+    </div>
+    <div class="io reveal" aria-label="What goes in and what comes out">
+      <div class="io-in"><div class="io-src">Gmail · vendor invoice</div><div class="bubble" style="--i:0">Invoice INV-2207 from Shree Packaging (PDF)</div><div class="bubble" style="--i:1">Attached: 1 file · 2 pages</div></div>
+      <div class="io-mid"><div class="pulse"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>automated</div>
+      <div class="io-out"><div class="hd"><span>Tally voucher</span><span>new record</span></div><div class="row" style="--i:0"><span>Vendor</span><b style="font-weight:500">Shree Packaging</b></div><div class="row" style="--i:1"><span>GSTIN</span><b style="font-weight:500">24ABCDE1234F1Z5</b></div><div class="row" style="--i:2"><span>Taxable</span><b style="font-weight:500">₹42,500</b></div><div class="row" style="--i:3"><span>GST 18%</span><b style="font-weight:500">₹7,650</b></div><div class="row" style="--i:4"><span>Total</span><b style="font-weight:500">₹50,150</b></div><div class="st">Posted to Tally · source PDF linked</div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap"><div class="big3" data-stagger><div><b>90%</b><span>less time per invoice: 12 minutes to under 90 seconds</span></div><div><b>500+</b><span>documents a month without manual entry</span></div><div><b>0</b><span>duplicate entries, caught before posting</span></div></div>
+  <p class="note">Outcomes are the targets this build is designed and measured against.</p></div>
+</section>
+
+<section style="padding-top:40px">
+  <div class="wrap">
+    <span class="eyebrow">How it runs</span>
+    <h2 class="h2" style="margin-bottom:44px">From the first message <br>to the finished record.</h2>
+    <div class="flow-steps" data-stagger><div class="fstep" data-tilt><div class="n">01</div><span class="tool">Gmail · WhatsApp</span><h4>Collect</h4><p>Invoices arrive by email or WhatsApp photo.</p></div><div class="fstep" data-tilt><div class="n">02</div><span class="tool">OpenAI Vision</span><h4>Extract</h4><p>Vendor, GSTIN, items and taxes are read with confidence scores.</p></div><div class="fstep" data-tilt><div class="n">03</div><span class="tool">Rules</span><h4>Validate</h4><p>GST format, totals and duplicates are checked.</p></div><div class="fstep" data-tilt><div class="n">04</div><span class="tool">Slack</span><h4>Approve</h4><p>Low-confidence documents wait for one-click approval.</p></div><div class="fstep" data-tilt><div class="n">05</div><span class="tool">Tally</span><h4>Post</h4><p>The voucher is posted with a link to the source file.</p></div></div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap"><div class="frow reveal"><div><span class="eyebrow">Validation</span><h3>Wrong numbers stop at the gate, not at filing time</h3><p>Each invoice is checked for a valid GSTIN, line items that add up to the total, the right tax rate and duplicates by vendor and number. Anything that fails waits for a person.</p>
+      <ul><li>GSTIN format and state code</li><li>Line items add up to the total</li><li>Duplicate check by vendor and number</li></ul></div>
+      <div class="fvis" data-tilt><div class="line"><span>INV-2207 · Shree Packaging</span><em class="ok-t">Valid</em></div><div class="line"><span>INV-0931 · Metro Supplies</span><em class="warn-t">Total mismatch</em></div><div class="line"><span>INV-2207 · Shree Packaging</span><em class="warn-t">Duplicate held</em></div><small>Rows are illustrative.</small></div></div><div class="frow reveal"><div><span class="eyebrow">Audit trail</span><h3>Every entry links back to its document</h3><p>Each Tally voucher carries a link to the original file in Google Drive, so any entry questioned by a client or auditor is one click from its source.</p>
+      <ul><li>Originals stored in Drive</li><li>Link on every voucher</li><li>Monthly log of every posting</li></ul></div>
+      <div class="fvis" data-tilt><div class="line"><span>Voucher 1184</span><em class="ok-t">PDF linked</em></div><div class="line"><span>Voucher 1185</span><em class="ok-t">Photo linked</em></div><div class="line"><span>Voucher 1186</span><em class="ai-t">Approved by Neha</em></div><small>Rows are illustrative.</small></div></div></div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="audit reveal" style="margin-top:0">
+      <div><span class="eyebrow">Work with us</span><h3>Want this for your business?</h3>
+        <p>This build comes from our Invoice &amp; Document Processing service. Packages start at ₹25K–₹40K ($2,500–$4,000), fixed price, agreed before the build.</p>
+        <div style="display:flex;gap:12px;margin-top:26px;flex-wrap:wrap"><a href="../services/invoice-processing.html" class="btn btn-primary">See Invoice &amp; Document Processing</a><a href="#contact" class="btn btn-ghost">Book a free audit</a></div></div>
+      <ul><li>A list of your document types, fields and validation rules, signed off before the build.</li><li>Intake from email, WhatsApp, Google Drive and upload into one queue.</li><li>AI extraction of vendor, GSTIN, dates, line items and taxes, with confidence on each field.</li><li>Validation (GST format, totals, PO match, duplicates) and a Slack approval step for exceptions.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:40px">
+  <div class="wrap">
+    <span class="eyebrow">More builds</span>
+    <h2 class="h2" style="margin-bottom:40px">Related work.</h2>
+    <div class="proofs" data-stagger><a class="pcard" data-tilt href="../work/distributor-collections.html"><span class="k">Finance · Example</span><h4>Payment Reminders &amp; Collections</h4><p class="r">Collection rate up 35%</p><span class="go">Read the build →</span></a><a class="pcard" data-tilt href="../work/recruitment-resume-screening.html"><span class="k">Services · Example</span><h4>Resume Screening Pipeline</h4><p class="r">Shortlist in minutes</p><span class="go">Read the build →</span></a><a class="pcard" data-tilt href="../work/clinic-whatsapp-assistant.html"><span class="k">Healthcare · Example</span><h4>WhatsApp Appointment Assistant</h4><p class="r">Bookings handled 24/7</p><span class="go">Read the build →</span></a></div>
+    <p class="disclaim">This is an example build that shows the scope and typical outcome of this kind of system. Client case studies with their own figures will be published as projects ship.</p>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:40px">
+  <div class="wrap">
+    <div class="cta-box">
+            <div>
+        <span class="eyebrow">Free automation audit</span>
+        <h2 class="h2">Want one of these <br>for your business?</h2>
+        <p class="lead">Tell us what is closest to what you need. We reply within one working day with a time for your free 30-minute audit.</p>
+        <div class="cta-bot" aria-hidden="true"><div class="bot" data-bot></div></div>
+      </div>
+      <div>
+        <form id="form" novalidate>
+          <div class="row2">
+            <input class="in" name="name" placeholder="Your name" autocomplete="name" required aria-label="Your name">
+            <input class="in" name="email" type="email" placeholder="Work email" autocomplete="email" required aria-label="Work email">
+          </div>
+          <div class="row2">
+            <input class="in" name="company" placeholder="Company" autocomplete="organization" aria-label="Company">
+            <select class="in" name="topic" aria-label="Topic"><option value="">What do you need?</option><option>Invoice &amp; Receipt Extraction to Tally</option><option>Invoice &amp; Document Processing</option><option>Not sure yet</option></select>
+          </div>
+          <textarea class="in" name="msg" placeholder="Describe the manual process in a few lines" aria-label="Describe the process"></textarea>
+          <div class="err-msg" id="err" role="alert"></div>
+          <button class="btn btn-white" type="submit" style="justify-content:center">Request my free audit</button>
+        </form>
+        <div class="ok-msg" id="ok" role="status">Thanks! We'll reply within one working day to book your audit.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:320px"><a href="../index.html" class="logo"><span class="logo-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V6l8 8 8-8v12"/></svg></span>Mozloo</a>
+        <p style="color:var(--muted);font-size:14px;margin-top:14px">AI automation systems for teams in India and abroad.</p></div>
+      <div class="foot-cols">
+        <div><h5>Services</h5><a href="../services.html">All services</a><a href="../services/whatsapp-ai-assistant.html">WhatsApp AI Assistant</a><a href="../services/crm-automation.html">CRM Automation</a><a href="../services/shopify-automation.html">Shopify Store Automation</a><a href="../services/invoice-processing.html">Invoice &amp; Document Processing</a></div>
+        <div><h5>Company</h5><a href="../work.html">Work</a><a href="../services/automation-audit.html">Automation audit</a><a href="../index.html#pricing">Pricing</a><a href="#contact">Contact</a></div>
+      </div>
+    </div>
+    <div class="copy"><span>© <span class="yr"></span> Mozloo. All rights reserved.</span><span>WhatsApp · HubSpot · Zoho · Tally · Shopify · OpenAI</span></div>
+  </div>
+</footer>
+<script src="../assets/site.js?v=72dc1d32"></script>
+</body>
+</html>

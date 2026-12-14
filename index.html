@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');addEventListener('load',()=>{if(!window.observeReveals)document.documentElement.classList.remove('js')})</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mozloo | AI Automation for WhatsApp, CRM, Finance and Operations</title>
+<meta name="description" content="Mozloo builds AI automation systems that connect WhatsApp, HubSpot, Zoho, Tally, Shopify and OpenAI: lead routing, invoice processing, onboarding, collections, reporting and support triage. Fixed prices, built in weeks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=72dc1d32">
+</head>
+<body>
+
+<nav id="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a href="index.html" class="logo" aria-label="Mozloo home"><span class="logo-mark" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V6l8 8 8-8v12"/></svg></span>Mozloo</a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a>
+    </div>
+    <a href="#contact" class="btn btn-primary nav-cta">Book a free audit</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</nav>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="stars" aria-hidden="true" data-speed="0.4"></div>
+  <canvas class="globe" data-speed="0.15" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="pill"><b>AI automation</b> for WhatsApp, CRM, finance and ops</span>
+    <h1>Your busywork, <span class="grad">running on autopilot.</span></h1>
+    <p class="sub">Mozloo designs, builds and maintains AI workflows that connect WhatsApp, your CRM, your books and your team chat. Leads routed, invoices posted, clients onboarded and reports sent, with a human approval step wherever it matters.</p>
+    <div class="ctas">
+      <a href="#contact" class="btn btn-primary">Book a free automation audit
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#pricing" class="btn btn-ghost">See fixed prices</a>
+    </div>
+
+    <!-- LIVE CONSOLE -->
+    <div class="console" data-scroll-tilt aria-label="Live workflow demo: choose a process to see each step run">
+      <div class="c-top">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="tabs" role="tablist" id="ctabs"></div>
+        <span class="health mono">all workflows healthy</span>
+      </div>
+      <div class="c-body">
+        <div class="c-pane">
+          <div class="c-label mono"><span>Workflow · <span id="wfName"></span></span><span>runs 24/7</span></div>
+          <div class="flow" id="flow"></div>
+          <div class="outcome">Typical outcome <b id="wfOut"></b></div>
+        </div>
+        <div class="c-pane">
+          <div class="c-label mono"><span>Run log · live</span><span id="runCount">0 runs</span></div>
+          <div class="stats">
+            <div class="stat"><div class="n mono" id="sRuns">0</div><div class="l">runs today</div></div>
+            <div class="stat"><div class="n mono" id="sErr">0</div><div class="l">auto-recovered</div></div>
+            <div class="stat"><div class="n mono" id="sHrs">0</div><div class="l">hours saved</div></div>
+          </div>
+          <div class="log mono" id="log" aria-live="off"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS CATALOG (3D tiles that rise in on scroll) -->
+<section id="tools" class="cat">
+  <div class="wrap" style="text-align:center">
+    <span class="eyebrow">Integrations</span>
+    <h2 class="h2">Connects the tools <br>you already use.</h2>
+    <p class="lead" style="margin:18px auto 0;max-width:560px">CRMs, books, stores, chat, AI models and databases. If it has an API, we can connect it.</p>
+  </div>
+  <div class="cat-fit"><div class="cat-stage" id="catStage"></div></div>
+</section>
+
+<!-- OUTCOMES -->
+<section style="padding:80px 0 0">
+  <div class="wrap">
+    <div class="outcomes reveal">
+      <div><b><span data-count="8">0</span> min</b><span>lead response, down from 4 hours</span></div>
+      <div><b><span data-count="4">0</span> hrs</b><span>client onboarding, down from 3 days</span></div>
+      <div><b>+<span data-count="35">0</span>%</b><span>collection rate with automated reminders</span></div>
+      <div><b><span data-count="24">0</span>/7</b><span>WhatsApp replies, even after hours</span></div>
+    </div>
+    <p class="note" style="text-align:center">Typical outcomes for each workflow type. Your audit gives numbers for your own process.</p>
+  </div>
+</section>
+
+<!-- STATEMENT (lines light up on scroll) -->
+<section class="say" aria-label="Why Mozloo">
+  <div class="wrap">
+    <p class="say-l">Your team copies the same data between five tools.</p>
+    <p class="say-l">Leads wait hours for a first reply.</p>
+    <p class="say-l">Invoices wait days to be typed in.</p>
+    <p class="say-l">Nobody has a free week to fix the process.</p>
+    <p class="say-l"><span class="grad">Mozloo changes that.</span></p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">What we automate</span>
+        <h2 class="h2">The systems most teams <br>need first.</h2></div>
+      <div class="filters" role="group" aria-label="Filter services">
+        <button class="filter" aria-pressed="true" data-f="all">All</button>
+        <button class="filter" aria-pressed="false" data-f="sales">Sales</button>
+        <button class="filter" aria-pressed="false" data-f="finance">Finance</button>
+        <button class="filter" aria-pressed="false" data-f="ops">Operations</button>
+        <button class="filter" aria-pressed="false" data-f="support">Support</button>
+      </div>
+    </div>
+    <div class="grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- STACK (exploded layers, hover to explore) -->
+<section id="stack">
+  <div class="wrap">
+    <span class="eyebrow">How a Mozloo system is built</span>
+    <h2 class="h2">One system, built <br>in six layers.</h2>
+    <p class="lead" style="max-width:640px">Hover a layer to see what it does. Every build uses all six, sized to your process.</p>
+    <div class="stack">
+      <div class="stack-vis" aria-hidden="true"><svg id="stackSvg" viewBox="0 0 720 740"></svg></div>
+      <div class="stack-side">
+        <div class="stack-list" id="stackList" role="tablist" aria-label="Layers"></div>
+        <div class="stack-detail" id="stackDetail" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Industry packs</span>
+      <h2 class="h2">Bundled for how your <br>business actually runs.</h2></div>
+      <p class="lead" style="margin:0;max-width:420px">Pick your industry to see the workflows we bundle together. One build, one price, one monthly care plan.</p></div>
+    <div class="ind">
+      <div class="ind-list" role="tablist" aria-label="Industries" id="indList"></div>
+      <div class="ind-panel" role="tabpanel" id="indPanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BY TEAM -->
+<section id="teams" style="padding-top:40px">
+  <div class="wrap">
+    <span class="eyebrow">By team</span>
+    <h2 class="h2" style="margin-bottom:44px">Built for the person <br>who owns the problem.</h2>
+    <div class="teams" data-stagger>
+      <a class="team" data-tilt href="services/automation-audit.html"><span class="k">Founders and owners</span><q>Why do I still approve every small thing myself?</q><span class="go">Start with an automation audit →</span></a>
+      <a class="team" data-tilt href="services/inbound-sales-engine.html"><span class="k">Sales</span><q>Which leads did we never reply to?</q><span class="go">Inbound sales engine →</span></a>
+      <a class="team" data-tilt href="services/invoice-processing.html"><span class="k">Finance and accounts</span><q>How many invoices are still waiting to be entered?</q><span class="go">Invoice and document processing →</span></a>
+      <a class="team" data-tilt href="services/shopify-automation.html"><span class="k">Operations and e-commerce</span><q>Where did this order get stuck, and why?</q><span class="go">Shopify store automation →</span></a>
+      <a class="team" data-tilt href="services/ai-support-desk.html"><span class="k">Customer support</span><q>Which tickets are actually urgent today?</q><span class="go">AI support desk →</span></a>
+      <a class="team" data-tilt href="services/client-onboarding.html"><span class="k">Agencies and consultants</span><q>Can onboarding a client take hours, not days?</q><span class="go">Client onboarding →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ROI -->
+<section id="roi">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">ROI calculator</span>
+      <h2 class="h2">What is manual work <br>costing you?</h2></div>
+      <div class="seg" role="group" aria-label="Currency">
+        <button aria-pressed="true" data-cur="INR">₹ INR</button><button aria-pressed="false" data-cur="USD">$ USD</button></div>
+    </div>
+    <div class="roi">
+      <div class="panel">
+        <div class="field"><label for="hrs">Hours spent on repetitive tasks per week <output id="hrsO"></output></label>
+          <input type="range" id="hrs" min="2" max="80" value="20"></div>
+        <div class="field"><label for="ppl">People doing this work <output id="pplO"></output></label>
+          <input type="range" id="ppl" min="1" max="20" value="3"></div>
+        <div class="field"><label for="rate">Cost per hour, per person <output id="rateO"></output></label>
+          <input type="range" id="rate" min="0" max="100" value="30"></div>
+        <div class="field" style="margin:0"><label for="auto">Share we can automate <output id="autoO"></output></label>
+          <input type="range" id="auto" min="30" max="90" value="65" step="5"></div>
+      </div>
+      <div class="panel result">
+        <span class="eyebrow">Estimated savings per month</span>
+        <div class="big grad" id="save">0</div>
+        <div class="rgrid">
+          <div><b id="hrsSaved">0</b><span>hours returned per month</span></div>
+          <div><b id="yearly">0</b><span>saved per year</span></div>
+          <div><b id="payback">0</b><span>payback on a Growth build</span></div>
+          <div><b id="fte">0</b><span>full-time roles freed up</span></div>
+        </div>
+        <p class="note">An estimate only. We confirm real numbers on the free audit call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS (pinned horizontal scroll) -->
+<section class="hs" aria-label="How we work">
+  <div class="hs-sticky">
+    <div class="wrap hs-head"><span class="eyebrow">How we work</span>
+      <h2 class="h2">Audit first. Fixed price. <br>Live in weeks.</h2></div>
+    <div class="hs-track">
+      <div class="hs-card"><span class="num">01</span><h4>Free audit</h4><p>A 30-minute call to map your manual work. You leave with a ranked list of the automations that save the most hours.</p><div class="dur mono">30 min · free</div></div>
+      <div class="hs-card"><span class="num">02</span><h4>Fixed quote</h4><p>Scope, price and timeline written down and agreed before any work starts. No hourly surprises.</p><div class="dur mono">within 48 hours</div></div>
+      <div class="hs-card"><span class="num">03</span><h4>Build and test</h4><p>Built and tested against your real data, with retries and alerts on every step that touches money or customers.</p><div class="dur mono">1 to 4 weeks</div></div>
+      <div class="hs-card"><span class="num">04</span><h4>Launch and handover</h4><p>Written docs and a video walkthrough, in accounts you own. Every login and key stays with you.</p><div class="dur mono">launch week</div></div>
+      <div class="hs-card"><span class="num">05</span><h4>Care plan</h4><p>Optional monthly monitoring, fixes on priority and small improvements as your tools and team change.</p><div class="dur mono">ongoing · optional</div></div>
+    </div>
+    <div class="wrap"><div class="hs-bar"><div class="hs-fill"></div></div></div>
+  </div>
+</section>
+
+<!-- HANDOVER (three live panels) -->
+<section id="handover">
+  <div class="wrap">
+    <span class="eyebrow">Built to be handed over</span>
+    <h2 class="h2" style="margin-bottom:44px">Systems your team can run <br>without calling us.</h2>
+    <div class="trio">
+      <div class="trio-col">
+        <h3>Error handling on every build</h3>
+        <p>Retries, duplicate checks and alerts on every step that touches money or customers. The system recovers on its own first; anything left goes to a person with the context.</p>
+        <div class="mock" aria-label="Example run log">
+          <div class="mock-hd"><div><small>Run log</small><b>lead-intake-to-crm</b></div><span class="live">live</span></div>
+          <div class="log" id="runLog"></div>
+        </div>
+      </div>
+      <div class="trio-col">
+        <h3>Documentation you can hand over</h3>
+        <p>Every system ships with written docs and a recorded walkthrough, so the next person on your team can run it with confidence.</p>
+        <div class="mock" aria-label="Example walkthrough video">
+          <div class="mock-hd"><div><small>Video walkthrough</small><b>lead-intake-to-crm · handover</b></div><span class="mono dimt">3:40</span></div>
+          <div class="player">
+            <svg viewBox="0 0 300 120" aria-hidden="true"><path class="pl-line" d="M40 70 H110 M110 70 H180 M180 70 C205 70 210 40 240 40 M180 70 C205 70 210 95 240 95"/>
+              <circle class="pl-n" cx="40" cy="70" r="11"/><circle class="pl-n" cx="110" cy="70" r="11"/><circle class="pl-n" cx="180" cy="70" r="11"/><circle class="pl-n" cx="240" cy="40" r="11"/><circle class="pl-n ring" cx="240" cy="95" r="11"/></svg>
+            <div class="pl-bar"><i id="plFill"></i></div>
+          </div>
+          <ol class="chapters" id="plCh"><li><span>0:00</span>Trigger</li><li><span>0:48</span>Logic</li><li><span>1:52</span>Error routes</li><li><span>2:56</span>Handover</li></ol>
+        </div>
+      </div>
+      <div class="trio-col">
+        <h3>A reply within one working day</h3>
+        <p>Send us the process that eats your week. We reply within one working day and book a call when it makes sense.</p>
+        <div class="mock" aria-label="Example enquiry conversation">
+          <div class="mock-hd"><div><small>Inbox</small><b>new enquiry</b></div><span class="mono dimt">Mon 16:12</span></div>
+          <div class="chat" id="chat"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="price-head"><div><span class="eyebrow">Pricing</span>
+      <h2 class="h2">Fixed prices, <br>agreed up front.</h2></div>
+      <div class="seg" role="group" aria-label="Pricing currency">
+        <button aria-pressed="true" data-pcur="INR">₹ INR</button><button aria-pressed="false" data-pcur="USD">$ USD</button></div>
+    </div>
+    <div class="prices" id="prices"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:48px"><span class="eyebrow">FAQ</span><h2 class="h2">Questions, answered.</h2></div>
+    <div class="faq">
+      <details><summary>Which tools do you connect?</summary><p>WhatsApp Business API, HubSpot, Zoho CRM, Pipedrive, Tally, Zoho Books, QuickBooks, Xero, Razorpay, Stripe, Shopify, Slack, Notion, Google Workspace and AI models from OpenAI and Anthropic, plus custom APIs. Workflows can run on your own server, so your data stays with you and there are no per-task fees.</p></details>
+      <details><summary>Do I need to change the tools I already use?</summary><p>No. We connect what you already run: WhatsApp, Gmail, HubSpot, Zoho, Tally, QuickBooks, Xero, Slack, Notion, Google Sheets and hundreds more.</p></details>
+      <details><summary>Will the AI make decisions without us?</summary><p>Only where you want it to. Anything that touches money, legal text or customers can pause for a one-click approval in Slack or WhatsApp before it goes out.</p></details>
+      <details><summary>What happens if something breaks?</summary><p>Every workflow has retries, duplicate protection and alerts. On a care plan we monitor runs, fix failures and keep the system updated as your tools change.</p></details>
+      <details><summary>How long does a build take?</summary><p>A single workflow takes 3 to 7 days. An industry pack or multi-workflow system takes 2 to 4 weeks. You get the exact timeline in your fixed quote.</p></details>
+      <details><summary>Can you take over automations someone else built?</summary><p>Yes. We audit what exists, document what it does, run the rebuilt version side by side until the results match, then switch over. This usually cuts monthly tool costs too.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:40px">
+  <div class="wrap">
+    <div class="cta-box">
+            <div>
+        <span class="eyebrow">Free automation audit</span>
+        <h2 class="h2">Tell us what eats <br>your week.</h2>
+        <p class="lead">We reply within one working day with a time for your free 30-minute audit. You leave the call with a ranked list of what to automate first.</p>
+        <div class="cta-bot" aria-hidden="true"><div class="bot" data-bot></div></div>
+      </div>
+      <div>
+        <form id="form" novalidate>
+          <div class="row2">
+            <input class="in" name="name" placeholder="Your name" autocomplete="name" required aria-label="Your name">
+            <input class="in" name="email" type="email" placeholder="Work email" autocomplete="email" required aria-label="Work email">
+          </div>
+          <div class="row2">
+            <input class="in" name="company" placeholder="Company" autocomplete="organization" aria-label="Company">
+            <select class="in" name="topic" aria-label="What to automate">
+              <option value="">What to automate?</option>
+              <option>Lead qualification and CRM</option><option>Invoices and documents</option>
+              <option>Client onboarding</option><option>Payment reminders</option>
+              <option>Weekly reporting</option><option>Support and WhatsApp</option><option>Not sure yet</option>
+            </select>
+          </div>
+          <textarea class="in" name="msg" placeholder="Describe the manual process in a few lines" aria-label="Describe the process"></textarea>
+          <div class="err-msg" id="err" role="alert"></div>
+          <button class="btn btn-white" type="submit" style="justify-content:center">Request my free audit</button>
+        </form>
+        <div class="ok-msg" id="ok" role="status">Thanks! We'll reply within one working day to book your audit.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:320px"><a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V6l8 8 8-8v12"/></svg></span>Mozloo</a>
+        <p style="color:var(--muted);font-size:14px;margin-top:14px">AI automation systems for teams in India and abroad.</p></div>
+      <div class="foot-cols">
+        <div><h5>Services</h5><a href="services.html">All services</a><a href="services/crm-automation.html">CRM automation</a><a href="services/whatsapp-ai-assistant.html">WhatsApp AI</a><a href="services.html#audit">Automation audit</a></div>
+        <div><h5>Company</h5><a href="work.html">Work</a><a href="index.html#industries">Industries</a><a href="index.html#pricing">Pricing</a><a href="#contact">Contact</a></div>
+      </div>
+    </div>
+    <div class="copy"><span>© <span class="yr"></span> Mozloo. All rights reserved.</span><span>WhatsApp · HubSpot · Zoho · Tally · Shopify · OpenAI</span></div>
+  </div>
+</footer>
+
+<!-- brand marks: Simple Icons (CC0), simpleicons.org -->
+<script>window.BRANDS={"github":{"p":"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12","c":"#2a2a31","g":"#fff"},"python":{"p":"M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088","c":"#3776AB","g":"#fff"},"javascript":{"p":"M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z","c":"#F7DF1E","g":"#111"},"typescript":{"p":"M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z","c":"#3178C6","g":"#fff"},"react":{"p":"M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z","c":"#61DAFB","g":"#111"},"nodedotjs":{"p":"M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z","c":"#5FA04E","g":"#fff"},"graphql":{"p":"M12.002 0a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm8.54 4.931a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm0 9.862a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm-8.54 4.931a2.138 2.138 0 1 0 0 4.276 2.138 2.138 0 1 0 0-4.276zm-8.542-4.93a2.138 2.138 0 1 0 0 4.276 2.138 2.138 0 1 0 0-4.277zm0-9.863a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm8.542-3.378L2.953 6.777v10.448l9.049 5.224 9.047-5.224V6.777zm0 1.601 7.66 13.27H4.34zm-1.387.371L3.97 15.037V7.363zm2.774 0 6.646 3.838v7.674zM5.355 17.44h13.293l-6.646 3.836z","c":"#E10098","g":"#fff"},"docker":{"p":"M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z","c":"#2496ED","g":"#fff"},"anthropic":{"p":"M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z","c":"#2a2a31","g":"#fff"},"claude":{"p":"m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z","c":"#D97757","g":"#fff"},"googlegemini":{"p":"M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81","c":"#8E75B2","g":"#fff"},"mistralai":{"p":"M17.143 3.429v3.428h-3.429v3.429h-3.428V6.857H6.857V3.43H3.43v13.714H0v3.428h10.286v-3.428H6.857v-3.429h3.429v3.429h3.429v-3.429h3.428v3.429h-3.428v3.428H24v-3.428h-3.43V3.429z","c":"#FA520F","g":"#fff"},"perplexity":{"p":"M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z","c":"#1FB8CD","g":"#fff"},"huggingface":{"p":"M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624","c":"#FFD21E","g":"#111"},"langchain":{"p":"M13.796 0a6.93 6.93 0 0 0-4.91 2.019L5.451 5.455l3.273 3.27 3.432-3.432a2.284 2.284 0 0 1 3.277 0 2.28 2.28 0 0 1 0 3.275L12 12.001l3.273 3.273 3.433-3.435c2.692-2.692 2.692-7.127 0-9.82A6.92 6.92 0 0 0 13.796 0m-5.07 8.728-3.433 3.434c-2.692 2.693-2.692 7.126 0 9.819A6.92 6.92 0 0 0 10.203 24a6.93 6.93 0 0 0 4.911-2.02l3.432-3.432-3.271-3.272-3.433 3.433a2.284 2.284 0 0 1-3.277 0 2.28 2.28 0 0 1 0-3.276L12 12z","c":"#7FC8FF","g":"#111"},"ollama":{"p":"M16.361 10.26a.894.894 0 0 0-.558.47l-.072.148.001.207c0 .193.004.217.059.353.076.193.152.312.291.448.24.238.51.3.872.205a.86.86 0 0 0 .517-.436.752.752 0 0 0 .08-.498c-.064-.453-.33-.782-.724-.897a1.06 1.06 0 0 0-.466 0zm-9.203.005c-.305.096-.533.32-.65.639a1.187 1.187 0 0 0-.06.52c.057.309.31.59.598.667.362.095.632.033.872-.205.14-.136.215-.255.291-.448.055-.136.059-.16.059-.353l.001-.207-.072-.148a.894.894 0 0 0-.565-.472 1.02 1.02 0 0 0-.474.007Zm4.184 2c-.131.071-.223.25-.195.383.031.143.157.288.353.407.105.063.112.072.117.136.004.038-.01.146-.029.243-.02.094-.036.194-.036.222.002.074.07.195.143.253.064.052.076.054.255.059.164.005.198.001.264-.03.169-.082.212-.234.15-.525-.052-.243-.042-.28.087-.355.137-.08.281-.219.324-.314a.365.365 0 0 0-.175-.48.394.394 0 0 0-.181-.033c-.126 0-.207.03-.355.124l-.085.053-.053-.032c-.219-.13-.259-.145-.391-.143a.396.396 0 0 0-.193.032zm.39-2.195c-.373.036-.475.05-.654.086-.291.06-.68.195-.951.328-.94.46-1.589 1.226-1.787 2.114-.04.176-.045.234-.045.53 0 .294.005.357.043.524.264 1.16 1.332 2.017 2.714 2.173.3.033 1.596.033 1.896 0 1.11-.125 2.064-.727 2.493-1.571.114-.226.169-.372.22-.602.039-.167.044-.23.044-.523 0-.297-.005-.355-.045-.531-.288-1.29-1.539-2.304-3.072-2.497a6.873 6.873 0 0 0-.855-.031zm.645.937a3.283 3.283 0 0 1 1.44.514c.223.148.537.458.671.662.166.251.26.508.303.82.02.143.01.251-.043.482-.08.345-.332.705-.672.957a3.115 3.115 0 0 1-.689.348c-.382.122-.632.144-1.525.138-.582-.006-.686-.01-.853-.042-.57-.107-1.022-.334-1.35-.68-.264-.28-.385-.535-.45-.946-.03-.192.025-.509.137-.776.136-.326.488-.73.836-.963.403-.269.934-.46 1.422-.512.187-.02.586-.02.773-.002zm-5.503-11a1.653 1.653 0 0 0-.683.298C5.617.74 5.173 1.666 4.985 2.819c-.07.436-.119 1.04-.119 1.503 0 .544.064 1.24.155 1.721.02.107.031.202.023.208a8.12 8.12 0 0 1-.187.152 5.324 5.324 0 0 0-.949 1.02 5.49 5.49 0 0 0-.94 2.339 6.625 6.625 0 0 0-.023 1.357c.091.78.325 1.438.727 2.04l.13.195-.037.064c-.269.452-.498 1.105-.605 1.732-.084.496-.095.629-.095 1.294 0 .67.009.803.088 1.266.095.555.288 1.143.503 1.534.071.128.243.393.264.407.007.003-.014.067-.046.141a7.405 7.405 0 0 0-.548 1.873c-.062.417-.071.552-.071.991 0 .56.031.832.148 1.279L3.42 24h1.478l-.05-.091c-.297-.552-.325-1.575-.068-2.597.117-.472.25-.819.498-1.296l.148-.29v-.177c0-.165-.003-.184-.057-.293a.915.915 0 0 0-.194-.25 1.74 1.74 0 0 1-.385-.543c-.424-.92-.506-2.286-.208-3.451.124-.486.329-.918.544-1.154a.787.787 0 0 0 .223-.531c0-.195-.07-.355-.224-.522a3.136 3.136 0 0 1-.817-1.729c-.14-.96.114-2.005.69-2.834.563-.814 1.353-1.336 2.237-1.475.199-.033.57-.028.776.01.226.04.367.028.512-.041.179-.085.268-.19.374-.431.093-.215.165-.333.36-.576.234-.29.46-.489.822-.729.413-.27.884-.467 1.352-.561.17-.035.25-.04.569-.04.319 0 .398.005.569.04a4.07 4.07 0 0 1 1.914.997c.117.109.398.457.488.602.034.057.095.177.132.267.105.241.195.346.374.43.14.068.286.082.503.045.343-.058.607-.053.943.016 1.144.23 2.14 1.173 2.581 2.437.385 1.108.276 2.267-.296 3.153-.097.15-.193.27-.333.419-.301.322-.301.722-.001 1.053.493.539.801 1.866.708 3.036-.062.772-.26 1.463-.533 1.854a2.096 2.096 0 0 1-.224.258.916.916 0 0 0-.194.25c-.054.109-.057.128-.057.293v.178l.148.29c.248.476.38.823.498 1.295.253 1.008.231 2.01-.059 2.581a.845.845 0 0 0-.044.098c0 .006.329.009.732.009h.73l.02-.074.036-.134c.019-.076.057-.3.088-.516.029-.217.029-1.016 0-1.258-.11-.875-.295-1.57-.597-2.226-.032-.074-.053-.138-.046-.141.008-.005.057-.074.108-.152.376-.569.607-1.284.724-2.228.031-.26.031-1.378 0-1.628-.083-.645-.182-1.082-.348-1.525a6.083 6.083 0 0 0-.329-.7l-.038-.064.131-.194c.402-.604.636-1.262.727-2.04a6.625 6.625 0 0 0-.024-1.358 5.512 5.512 0 0 0-.939-2.339 5.325 5.325 0 0 0-.95-1.02 8.097 8.097 0 0 1-.186-.152.692.692 0 0 1 .023-.208c.208-1.087.201-2.443-.017-3.503-.19-.924-.535-1.658-.98-2.082-.354-.338-.716-.482-1.15-.455-.996.059-1.8 1.205-2.116 3.01a6.805 6.805 0 0 0-.097.726c0 .036-.007.066-.015.066a.96.96 0 0 1-.149-.078A4.857 4.857 0 0 0 12 3.03c-.832 0-1.687.243-2.456.698a.958.958 0 0 1-.148.078c-.008 0-.015-.03-.015-.066a6.71 6.71 0 0 0-.097-.725C8.997 1.392 8.337.319 7.46.048a2.096 2.096 0 0 0-.585-.041Zm.293 1.402c.248.197.523.759.682 1.388.03.113.06.244.069.292.007.047.026.152.041.233.067.365.098.76.102 1.24l.002.475-.12.175-.118.178h-.278c-.324 0-.646.041-.954.124l-.238.06c-.033.007-.038-.003-.057-.144a8.438 8.438 0 0 1 .016-2.323c.124-.788.413-1.501.696-1.711.067-.05.079-.049.157.013zm9.825-.012c.17.126.358.46.498.888.28.854.36 2.028.212 3.145-.019.14-.024.151-.057.144l-.238-.06a3.693 3.693 0 0 0-.954-.124h-.278l-.119-.178-.119-.175.002-.474c.004-.669.066-1.19.214-1.772.157-.623.434-1.185.68-1.382.078-.062.09-.063.159-.012z","c":"#2a2a31","g":"#fff"},"hubspot":{"p":"M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z","c":"#FF7A59","g":"#fff"},"airtable":{"p":"M11.992 1.966c-.434 0-.87.086-1.28.257L1.779 5.917c-.503.208-.49.908.012 1.116l8.982 3.558a3.266 3.266 0 0 0 2.454 0l8.982-3.558c.503-.196.503-.908.012-1.116l-8.957-3.694a3.255 3.255 0 0 0-1.272-.257zM23.4 8.056a.589.589 0 0 0-.222.045l-10.012 3.877a.612.612 0 0 0-.38.564v8.896a.6.6 0 0 0 .821.552L23.62 18.1a.583.583 0 0 0 .38-.551V8.653a.6.6 0 0 0-.6-.596zM.676 8.095a.644.644 0 0 0-.48.19C.086 8.396 0 8.53 0 8.69v8.355c0 .442.515.737.908.54l6.27-3.006.307-.147 2.969-1.436c.466-.22.43-.908-.061-1.092L.883 8.138a.57.57 0 0 0-.207-.044z","c":"#18BFFF","g":"#111"},"postgresql":{"p":"M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z","c":"#4169E1","g":"#fff"},"mysql":{"p":"M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.153zM5.77 18.695h-.927a50.854 50.854 0 00-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a72.892 72.892 0 00-.195 4.41H0c.055-1.966.192-3.81.41-5.53h1.15l1.335 4.064h.008l1.347-4.064h1.095c.242 2.015.384 3.86.428 5.53zm4.017-4.08c-.378 2.045-.876 3.533-1.492 4.46-.482.716-1.01 1.073-1.583 1.073-.153 0-.34-.046-.566-.138v-.494c.11.017.24.026.386.026.268 0 .483-.075.647-.222.197-.18.295-.382.295-.605 0-.155-.077-.47-.23-.944L6.23 14.615h.91l.727 2.36c.164.536.233.91.205 1.123.4-1.064.678-2.227.835-3.483zm12.325 4.08h-2.63v-5.53h.885v4.85h1.745zm-3.32.135l-1.016-.5c.09-.076.177-.158.255-.25.433-.506.648-1.258.648-2.253 0-1.83-.718-2.746-2.155-2.746-.704 0-1.254.232-1.65.697-.43.508-.646 1.256-.646 2.245 0 .972.19 1.686.574 2.14.35.41.877.615 1.583.615.264 0 .506-.033.725-.098l1.325.772.36-.622zM15.5 17.588c-.225-.36-.337-.94-.337-1.736 0-1.393.424-2.09 1.27-2.09.443 0 .77.167.977.5.224.362.336.936.336 1.723 0 1.404-.424 2.108-1.27 2.108-.445 0-.77-.167-.978-.5zm-1.658-.425c0 .47-.172.856-.516 1.156-.344.3-.803.45-1.384.45-.543 0-1.064-.172-1.573-.515l.237-.476c.438.22.833.328 1.19.328.332 0 .593-.073.783-.22a.754.754 0 00.3-.615c0-.33-.23-.61-.648-.845-.388-.213-1.163-.657-1.163-.657-.422-.307-.632-.636-.632-1.177 0-.45.157-.81.47-1.085.315-.278.72-.415 1.22-.415.512 0 .98.136 1.4.41l-.213.476a2.726 2.726 0 00-1.064-.23c-.283 0-.502.068-.654.206a.685.685 0 00-.248.524c0 .328.234.61.666.85.393.215 1.187.67 1.187.67.433.305.648.63.648 1.168zm9.382-5.852c-.535-.014-.95.04-1.297.188-.1.04-.26.04-.274.167.055.053.063.14.11.214.08.134.218.313.346.407.14.11.28.216.427.31.26.16.555.255.81.416.145.094.293.213.44.313.073.05.12.14.214.172v-.02c-.046-.06-.06-.147-.105-.214-.067-.067-.134-.127-.2-.193a3.223 3.223 0 00-.695-.675c-.214-.146-.682-.35-.77-.595l-.013-.014c.146-.013.32-.066.46-.106.227-.06.435-.047.67-.106.106-.027.213-.06.32-.094v-.06c-.12-.12-.21-.283-.334-.395a8.867 8.867 0 00-1.104-.823c-.21-.134-.476-.22-.697-.334-.08-.04-.214-.06-.26-.127-.12-.146-.19-.34-.275-.514a17.69 17.69 0 01-.547-1.163c-.12-.262-.193-.523-.34-.763-.69-1.137-1.437-1.826-2.586-2.5-.247-.14-.543-.2-.856-.274-.167-.008-.334-.02-.5-.027-.11-.047-.216-.174-.31-.235-.38-.24-1.364-.76-1.644-.072-.18.434.267.862.422 1.082.115.153.26.328.34.5.047.116.06.235.107.356.106.294.207.622.347.897.073.14.153.287.247.413.054.073.146.107.167.227-.094.136-.1.334-.154.5-.24.757-.146 1.693.194 2.25.107.166.362.534.703.393.3-.12.234-.5.32-.835.02-.08.007-.133.048-.187v.015c.094.188.188.367.274.555.206.328.566.668.867.895.16.12.287.328.487.402v-.02h-.015c-.043-.058-.1-.086-.154-.133a3.445 3.445 0 01-.35-.4 8.76 8.76 0 01-.747-1.218c-.11-.21-.202-.436-.29-.643-.04-.08-.04-.2-.107-.24-.1.146-.247.273-.32.453-.127.288-.14.642-.188 1.01-.027.007-.014 0-.027.014-.214-.052-.287-.274-.367-.46-.2-.475-.233-1.238-.06-1.785.047-.14.247-.582.167-.716-.042-.127-.174-.2-.247-.303a2.478 2.478 0 01-.24-.427c-.16-.374-.24-.788-.414-1.162-.08-.173-.22-.354-.334-.513-.127-.18-.267-.307-.368-.52-.033-.073-.08-.194-.027-.274.014-.054.042-.075.094-.09.088-.072.335.022.422.062.247.1.455.194.662.334.094.066.195.193.315.226h.14c.214.047.455.014.655.073.355.114.675.28.962.46a5.953 5.953 0 012.085 2.286c.08.154.115.295.188.455.14.33.313.663.455.982.14.315.275.636.476.897.1.14.502.213.682.286.133.06.34.115.46.188.23.14.454.3.67.454.11.076.443.243.463.378z","c":"#4479A1","g":"#fff"},"mongodb":{"p":"M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z","c":"#47A248","g":"#fff"},"supabase":{"p":"M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z","c":"#3FCF8E","g":"#111"},"redis":{"p":"M22.71 13.145c-1.66 2.092-3.452 4.483-7.038 4.483-3.203 0-4.397-2.825-4.48-5.12.701 1.484 2.073 2.685 4.214 2.63 4.117-.133 6.94-3.852 6.94-7.239 0-4.05-3.022-6.972-8.268-6.972-3.752 0-8.4 1.428-11.455 3.685C2.59 6.937 3.885 9.958 4.35 9.626c2.648-1.904 4.748-3.13 6.784-3.744C8.12 9.244.886 17.05 0 18.425c.1 1.261 1.66 4.648 2.424 4.648.232 0 .431-.133.664-.365a100.49 100.49 0 0 0 5.54-6.765c.222 3.104 1.748 6.898 6.014 6.898 3.819 0 7.604-2.756 9.33-8.965.2-.764-.73-1.361-1.261-.73zm-4.349-5.013c0 1.959-1.926 2.922-3.685 2.922-.941 0-1.664-.247-2.235-.568 1.051-1.592 2.092-3.225 3.21-4.973 1.972.334 2.71 1.43 2.71 2.619z","c":"#FF4438","g":"#fff"},"firebase":{"p":"M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z","c":"#DD2C00","g":"#fff"},"sqlite":{"p":"M21.678.521c-1.032-.92-2.28-.55-3.513.544a8.71 8.71 0 0 0-.547.535c-2.109 2.237-4.066 6.38-4.674 9.544.237.48.422 1.093.544 1.561a13.044 13.044 0 0 1 .164.703s-.019-.071-.096-.296l-.05-.146a1.689 1.689 0 0 0-.033-.08c-.138-.32-.518-.995-.686-1.289-.143.423-.27.818-.376 1.176.484.884.778 2.4.778 2.4s-.025-.099-.147-.442c-.107-.303-.644-1.244-.772-1.464-.217.804-.304 1.346-.226 1.478.152.256.296.698.422 1.186.286 1.1.485 2.44.485 2.44l.017.224a22.41 22.41 0 0 0 .056 2.748c.095 1.146.273 2.13.5 2.657l.155-.084c-.334-1.038-.47-2.399-.41-3.967.09-2.398.642-5.29 1.661-8.304 1.723-4.55 4.113-8.201 6.3-9.945-1.993 1.8-4.692 7.63-5.5 9.788-.904 2.416-1.545 4.684-1.931 6.857.666-2.037 2.821-2.912 2.821-2.912s1.057-1.304 2.292-3.166c-.74.169-1.955.458-2.362.629-.6.251-.762.337-.762.337s1.945-1.184 3.613-1.72C21.695 7.9 24.195 2.767 21.678.521m-18.573.543A1.842 1.842 0 0 0 1.27 2.9v16.608a1.84 1.84 0 0 0 1.835 1.834h9.418a22.953 22.953 0 0 1-.052-2.707c-.006-.062-.011-.141-.016-.2a27.01 27.01 0 0 0-.473-2.378c-.121-.47-.275-.898-.369-1.057-.116-.197-.098-.31-.097-.432 0-.12.015-.245.037-.386a9.98 9.98 0 0 1 .234-1.045l.217-.028c-.017-.035-.014-.065-.031-.097l-.041-.381a32.8 32.8 0 0 1 .382-1.194l.2-.019c-.008-.016-.01-.038-.018-.053l-.043-.316c.63-3.28 2.587-7.443 4.8-9.791.066-.069.133-.128.198-.194Z","c":"#003B57","g":"#fff"},"elasticsearch":{"p":"M13.394 0C8.683 0 4.609 2.716 2.644 6.667h15.641a4.77 4.77 0 0 0 3.073-1.11c.446-.375.864-.785 1.247-1.243l.001-.002A11.974 11.974 0 0 0 13.394 0zM1.804 8.889a12.009 12.009 0 0 0 0 6.222h14.7a3.111 3.111 0 1 0 0-6.222zm.84 8.444C4.61 21.283 8.684 24 13.395 24c3.701 0 7.011-1.677 9.212-4.312l-.001-.002a9.958 9.958 0 0 0-1.247-1.243 4.77 4.77 0 0 0-3.073-1.11z","c":"#005571","g":"#fff"},"snowflake":{"p":"M24 3.459c0 .646-.418 1.18-1.141 1.18-.723 0-1.142-.534-1.142-1.18 0-.647.419-1.18 1.142-1.18.723 0 1.141.533 1.141 1.18zm-.228 0c0-.533-.38-.951-.913-.951s-.913.38-.913.95c0 .533.38.952.913.952.57 0 .913-.419.913-.951zm-1.37-.533h.495c.266 0 .456.152.456.38 0 .153-.076.229-.19.305l.19.266v.038h-.266l-.19-.266h-.229v.266h-.266zm.495.228h-.229v.267h.229c.114 0 .152-.038.152-.114.038-.077-.038-.153-.152-.153zM7.602 12.4c.038-.151.076-.304.076-.456 0-.114-.038-.228-.038-.342-.114-.343-.304-.647-.646-.838l-4.87-2.777c-.685-.38-1.56-.152-1.94.533-.381.685-.153 1.56.532 1.94l2.701 1.56-2.701 1.56c-.685.38-.913 1.256-.533 1.94.38.685 1.256.914 1.94.533l4.832-2.777c.343-.267.571-.533.647-.876zm1.332 2.626c-.266-.038-.57.038-.837.19l-4.832 2.777c-.685.38-.913 1.256-.532 1.94.38.686 1.255.914 1.94.533l2.701-1.56v3.12c0 .8.647 1.408 1.446 1.408.799 0 1.407-.647 1.407-1.408v-5.592c0-.761-.57-1.37-1.293-1.408zm4.946-6.088c.266.038.57-.038.837-.19l4.832-2.777c.685-.38.913-1.256.532-1.94-.38-.686-1.255-.914-1.94-.533l-2.701 1.56V1.975c0-.799-.647-1.408-1.446-1.408-.799 0-1.446.609-1.446 1.408V7.53c0 .76.609 1.37 1.332 1.407zM3.265 5.97l4.832 2.777c.266.152.533.19.837.19.723-.038 1.331-.684 1.331-1.407V1.975c0-.799-.646-1.408-1.407-1.408-.799 0-1.446.647-1.446 1.408v3.12l-2.701-1.56c-.685-.38-1.56-.152-1.94.533-.419.646-.19 1.521.494 1.902zm9.093 6.011a.412.412 0 00-.114-.266l-.57-.571a.346.346 0 00-.267-.114.412.412 0 00-.266.114l-.571.57a.411.411 0 00-.114.267c0 .076.038.19.114.267l.57.57a.345.345 0 00.267.114c.076 0 .19-.038.266-.114l.571-.57a.412.412 0 00.114-.267zm1.598.533L11.94 14.53c-.039.038-.153.114-.229.114h-.608a.411.411 0 01-.267-.114L8.82 12.514a.408.408 0 01-.076-.229v-.608c0-.076.038-.19.114-.267l2.016-2.016a.41.41 0 01.267-.114h.608a.41.41 0 01.267.114l2.016 2.016a.347.347 0 01.114.267v.608c-.076.077-.114.19-.19.229zm5.593 5.44l-4.832-2.777c-.266-.152-.57-.19-.837-.152-.723.038-1.332.684-1.332 1.408v5.554c0 .8.647 1.408 1.408 1.408.799 0 1.446-.647 1.446-1.408v-3.12l2.7 1.56c.686.38 1.561.152 1.941-.533.419-.646.19-1.521-.494-1.94zm2.549-7.533l-2.701 1.56 2.7 1.56c.686.38.914 1.256.533 1.94-.38.685-1.255.913-1.94.533l-4.832-2.778a1.644 1.644 0 01-.647-.798c-.037-.153-.076-.305-.076-.457 0-.114.039-.228.039-.342.114-.343.342-.647.646-.837l4.832-2.778c.685-.38 1.56-.152 1.94.533.457.609.19 1.484-.494 1.864","c":"#29B5E8","g":"#fff"},"googlebigquery":{"p":"M5.676 10.595h2.052v5.244a5.892 5.892 0 0 1-2.052-2.088v-3.156zm18.179 10.836a.504.504 0 0 1 0 .708l-1.716 1.716a.504.504 0 0 1-.708 0l-4.248-4.248a.206.206 0 0 1-.007-.007c-.02-.02-.028-.045-.043-.066a10.736 10.736 0 0 1-6.334 2.065C4.835 21.599 0 16.764 0 10.799S4.835 0 10.8 0s10.799 4.835 10.799 10.8c0 2.369-.772 4.553-2.066 6.333.025.017.052.028.074.05l4.248 4.248zm-5.028-10.632a8.015 8.015 0 1 0-8.028 8.028h.024a8.016 8.016 0 0 0 8.004-8.028zm-4.86 4.98a6.002 6.002 0 0 0 2.04-2.184v-1.764h-2.04v3.948zm-4.5.948c.442.057.887.08 1.332.072.4.025.8.025 1.2 0V7.692H9.468v9.035z","c":"#669DF6","g":"#fff"},"gmail":{"p":"M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z","c":"#EA4335","g":"#fff"},"telegram":{"p":"M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z","c":"#26A5E4","g":"#fff"},"whatsapp":{"p":"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z","c":"#25D366","g":"#111"},"googlecalendar":{"p":"M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zm-7.207 6.25v-.065c.272-.144.5-.349.687-.617s.279-.595.279-.982c0-.379-.099-.72-.3-1.025a2.05 2.05 0 0 0-.832-.714 2.703 2.703 0 0 0-1.197-.257c-.6 0-1.094.156-1.481.467-.386.311-.65.671-.793 1.078l1.085.452c.086-.249.224-.461.413-.633.189-.172.445-.257.767-.257.33 0 .602.088.816.264a.86.86 0 0 1 .322.703c0 .33-.12.589-.36.778-.24.19-.535.284-.886.284h-.567v1.085h.633c.407 0 .748.109 1.02.327.272.218.407.499.407.843 0 .336-.129.614-.387.832s-.565.327-.924.327c-.351 0-.651-.103-.897-.311-.248-.208-.422-.502-.521-.881l-1.096.452c.178.616.505 1.082.977 1.401.472.319.984.478 1.538.477a2.84 2.84 0 0 0 1.293-.291c.382-.193.684-.458.902-.794.218-.336.327-.72.327-1.149 0-.429-.115-.797-.344-1.105a2.067 2.067 0 0 0-.881-.689zm2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827l-2.158 1.557zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0zm-3.289 23.5l4.684-4.684h-4.684V23.5zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0v3.289z","c":"#4285F4","g":"#fff"},"googlesheets":{"p":"M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z","c":"#34A853","g":"#fff"},"googledrive":{"p":"M12.01 1.485c-2.082 0-3.754.02-3.743.047.01.02 1.708 3.001 3.774 6.62l3.76 6.574h3.76c2.081 0 3.753-.02 3.742-.047-.005-.02-1.708-3.001-3.775-6.62l-3.76-6.574zm-4.76 1.73a789.828 789.861 0 0 0-3.63 6.319L0 15.868l1.89 3.298 1.885 3.297 3.62-6.335 3.618-6.33-1.88-3.287C8.1 4.704 7.255 3.22 7.25 3.214zm2.259 12.653-.203.348c-.114.198-.96 1.672-1.88 3.287a423.93 423.948 0 0 1-1.698 2.97c-.01.026 3.24.042 7.222.042h7.244l1.796-3.157c.992-1.734 1.85-3.23 1.906-3.323l.104-.167h-7.249z","c":"#4285F4","g":"#fff"},"dropbox":{"p":"M6 1.807L0 5.629l6 3.822 6.001-3.822L6 1.807zM18 1.807l-6 3.822 6 3.822 6-3.822-6-3.822zM0 13.274l6 3.822 6.001-3.822L6 9.452l-6 3.822zM18 9.452l-6 3.822 6 3.822 6-3.822-6-3.822zM6 18.371l6.001 3.822 6-3.822-6-3.822L6 18.371z","c":"#0061FF","g":"#fff"},"notion":{"p":"M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z","c":"#2a2a31","g":"#fff"},"asana":{"p":"M18.78 12.653c-2.882 0-5.22 2.336-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.34 5.22-5.22-2.336-5.22-5.22-5.22zm-13.56 0c-2.88 0-5.22 2.337-5.22 5.22s2.338 5.22 5.22 5.22 5.22-2.338 5.22-5.22-2.336-5.22-5.22-5.22zm12-6.525c0 2.883-2.337 5.22-5.22 5.22-2.882 0-5.22-2.337-5.22-5.22 0-2.88 2.338-5.22 5.22-5.22 2.883 0 5.22 2.34 5.22 5.22z","c":"#F06A6A","g":"#fff"},"trello":{"p":"M21.147 0H2.853A2.86 2.86 0 000 2.853v18.294A2.86 2.86 0 002.853 24h18.294A2.86 2.86 0 0024 21.147V2.853A2.86 2.86 0 0021.147 0zM10.34 17.287a.953.953 0 01-.953.953h-4a.954.954 0 01-.954-.953V5.38a.953.953 0 01.954-.953h4a.954.954 0 01.953.953zm9.233-5.467a.944.944 0 01-.953.947h-4a.947.947 0 01-.953-.947V5.38a.953.953 0 01.953-.953h4a.954.954 0 01.953.953z","c":"#0052CC","g":"#fff"},"clickup":{"p":"M2 18.439l3.69-2.828c1.961 2.56 4.044 3.739 6.363 3.739 2.307 0 4.33-1.166 6.203-3.704L22 18.405C19.298 22.065 15.941 24 12.053 24 8.178 24 4.788 22.078 2 18.439zM12.04 6.15l-6.568 5.66-3.036-3.52L12.055 0l9.543 8.296-3.05 3.509z","c":"#7B68EE","g":"#fff"},"shopify":{"p":"M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z","c":"#7AB55C","g":"#111"},"woocommerce":{"p":"M.754 9.58a.754.754 0 00-.754.758v2.525c0 .42.339.758.758.758h3.135l1.431.799-.326-.799h2.373a.757.757 0 00.758-.758v-2.525a.757.757 0 00-.758-.758H.754zm2.709.445h.03c.065.001.124.023.179.067a.26.26 0 01.103.19.29.29 0 01-.033.16c-.13.239-.236.64-.322 1.199-.083.541-.114.965-.094 1.267a.392.392 0 01-.039.219.213.213 0 01-.176.12c-.086.006-.177-.034-.263-.124-.31-.316-.555-.788-.735-1.416-.216.425-.375.744-.478.957-.196.376-.363.568-.502.578-.09.007-.166-.069-.233-.228-.17-.436-.352-1.277-.548-2.524a.297.297 0 01.054-.222c.047-.064.116-.095.21-.102.169-.013.265.065.288.238.103.695.217 1.284.336 1.766l.727-1.387c.066-.126.15-.192.25-.199.146-.01.237.083.273.28.083.441.188.817.315 1.136.086-.844.233-1.453.44-1.828a.255.255 0 01.218-.147zm1.293.36c.056 0 .116.006.18.02.232.05.411.177.53.386.107.18.161.395.161.654 0 .343-.087.654-.26.94-.2.332-.459.5-.781.5a.88.88 0 01-.18-.022.763.763 0 01-.531-.384 1.287 1.287 0 01-.158-.659c0-.342.085-.655.258-.937.202-.333.462-.498.78-.498zm2.084 0c.056 0 .116.006.18.02.236.05.411.177.53.386.107.18.16.395.16.654 0 .343-.086.654-.259.94-.2.332-.459.5-.781.5a.88.88 0 01-.18-.022.763.763 0 01-.531-.384 1.287 1.287 0 01-.16-.659c0-.342.087-.655.26-.937.202-.333.462-.498.78-.498zm4.437.047c-.305 0-.546.102-.718.304-.173.203-.256.49-.256.856 0 .395.086.697.256.906.17.21.418.316.744.316.315 0 .559-.107.728-.316.17-.21.256-.504.256-.883s-.087-.673-.26-.879c-.176-.202-.424-.304-.75-.304zm-1.466.002a1.13 1.13 0 00-.84.326c-.223.22-.332.499-.332.838 0 .362.108.658.328.88.22.223.505.336.861.336.103 0 .22-.016.346-.052v-.54c-.117.034-.216.051-.303.051a.545.545 0 01-.422-.177c-.106-.12-.16-.278-.16-.48 0-.19.053-.348.156-.468a.498.498 0 01.397-.181c.103 0 .212.015.332.049v-.537a1.394 1.394 0 00-.363-.045zm12.414 0a1.135 1.135 0 00-.84.326c-.223.22-.332.499-.332.838 0 .362.108.658.328.88.22.223.506.336.861.336.103 0 .22-.016.346-.052v-.54c-.116.034-.216.051-.303.051a.545.545 0 01-.422-.177c-.106-.12-.16-.278-.16-.48 0-.19.053-.348.156-.468a.498.498 0 01.397-.181c.103 0 .212.015.332.049v-.537a1.394 1.394 0 00-.363-.045zm-9.598.06l-.29 2.264h.579l.156-1.559.395 1.559h.412l.379-1.555.164 1.555h.603l-.304-2.264h-.791l-.12.508c-.03.13-.06.264-.087.4l-.067.352a29.97 29.97 0 00-.258-1.26h-.771zm2.768 0l-.29 2.264h.579l.156-1.559.396 1.559h.412l.375-1.555.165 1.555h.603l-.305-2.264h-.789l-.119.508c-.03.13-.06.264-.086.4l-.066.352c-.063-.352-.15-.771-.26-1.26h-.771zm3.988 0v2.264h.611v-1.031h.012l.494 1.03h.645l-.489-1.019a.61.61 0 00.37-.552.598.598 0 00-.25-.506c-.167-.123-.394-.186-.68-.186h-.713zm3.377 0v2.264H24v-.483h-.63v-.414h.54v-.468h-.54v-.416h.626v-.483H22.76zm-4.793.004v2.264h1.24v-.483h-.627v-.416h.541v-.468h-.54v-.415h.622v-.482h-1.236zm2.025.432c.146.003.25.025.313.072.063.046.091.12.091.227 0 .156-.135.236-.404.24v-.54zm-15.22.011c-.104 0-.205.069-.301.211a1.078 1.078 0 00-.2.639c0 .096.02.2.06.303.049.13.117.198.196.215.083.016.173-.02.27-.106.123-.11.205-.273.252-.492.016-.077.023-.16.023-.246 0-.097-.02-.2-.06-.303-.05-.13-.116-.198-.196-.215a.246.246 0 00-.045-.006zm2.083 0c-.103 0-.204.069-.3.211a1.078 1.078 0 00-.2.639c0 .096.02.2.06.303.049.13.117.198.196.215.083.016.173-.02.27-.106.123-.11.205-.273.252-.492.013-.077.023-.16.023-.246 0-.097-.02-.2-.06-.303-.05-.13-.116-.198-.196-.215a.246.246 0 00-.045-.006zm4.428.006c.233 0 .354.218.354.66-.004.273-.038.46-.098.553a.293.293 0 01-.262.139.266.266 0 01-.242-.139c-.056-.093-.084-.28-.084-.562 0-.436.11-.65.332-.65Z","c":"#96588A","g":"#fff"},"stripe":{"p":"M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z","c":"#635BFF","g":"#fff"},"razorpay":{"p":"M22.436 0l-11.91 7.773-1.174 4.276 6.625-4.297L11.65 24h4.391l6.395-24zM14.26 10.098L3.389 17.166 1.564 24h9.008l3.688-13.902Z","c":"#0C2451","g":"#fff"}}</script>
+<script src="assets/site.js?v=72dc1d32"></script>
+<script>
+
+/* ---------- data ---------- */
+const WF = [
+  {id:'leads', tab:'Leads', name:'lead-qualification', out:'Response 4 hours → 8 minutes', mins:6, steps:[
+    ['↘','New inquiry','Website form · WhatsApp'],['✦','AI scores and enriches','fit 0–100 · company data',1],['#','Routed in Slack','to the right rep'],['◆','CRM updated','HubSpot · Zoho']]},
+  {id:'invoices', tab:'Invoices', name:'invoice-processing', out:'Manual entry eliminated', mins:9, steps:[
+    ['↘','Invoice arrives','Gmail · upload'],['✦','AI extracts data','vendor · GST · line items',1],['✓','Validated','PO match · approval in Slack'],['₹','Posted to books','QuickBooks · Xero · Tally']]},
+  {id:'onboarding', tab:'Onboarding', name:'client-onboarding', out:'Onboarding 3 days → 4 hours', mins:45, steps:[
+    ['✍','Contract signed','e-sign webhook'],['✉','Welcome email','personalised'],['#','Slack channel and board','Notion · Asana'],['◷','Kickoff booked','calendar invite']]},
+  {id:'collections', tab:'Collections', name:'payment-reminders', out:'Collection rate up 35%', mins:15, steps:[
+    ['!','Overdue invoice detected','daily check'],['✦','Personalised email sequence','tone by days overdue',1],['☏','Phone escalation, day 7','WhatsApp · call task'],['◆','Finance alerted','Slack summary']]},
+  {id:'reporting', tab:'Reporting', name:'weekly-report', out:'4 hrs/week saved on reporting', mins:240, steps:[
+    ['◷','Every Monday, 8 am','scheduled trigger'],['⇣','Stripe, HubSpot, database','pulled automatically'],['✦','Formatted report','AI summary of changes',1],['➚','Sent and archived','email · Notion']]},
+  {id:'support', tab:'Support', name:'ticket-triage', out:'First response hours → seconds', mins:12, steps:[
+    ['↘','Ticket received','email · WhatsApp · chat'],['✦','AI classifies urgency','P1–P4 · topic',1],['→','Routed to the right person','by skill and load'],['✓','Auto-reply and task','acknowledged instantly']]},
+];
+const SVC = [
+  {cat:'sales', label:'Sales', h:'Lead Qualification & CRM Routing', u:'inbound-sales-engine', p:'Every new inquiry is scored, enriched and handed to the right rep before a competitor replies.', st:['New inquiry','AI scores','Slack route','CRM'], o:'Response 4 hours → 8 minutes'},
+  {cat:'finance', label:'Finance', h:'Invoice & Document Processing', u:'invoice-processing', p:'Invoices are read, validated and posted to your books, with a quick Slack approval where you want one.', st:['Invoice in','AI extracts','Validated','Posted'], o:'Manual entry eliminated'},
+  {cat:'ops', label:'Operations', h:'Client Onboarding Automation', u:'client-onboarding', p:'A signed contract sets off every onboarding step in order, so new clients feel looked after from day one.', st:['Signed','Welcome','Workspace','Kickoff'], o:'Onboarding 3 days → 4 hours'},
+  {cat:'finance', label:'Finance', h:'Payment Reminders & Collections', u:'invoice-processing', p:'Overdue invoices are chased on a set schedule and escalated on time, without anyone writing a reminder.', st:['Overdue','Email sequence','Day-7 call','Finance alert'], o:'Collection rate up 35%'},
+  {cat:'ops', label:'Operations', h:'Automated Weekly Reporting', u:'automated-reporting', p:'Your Monday report builds itself from live data and lands with stakeholders before the first meeting.', st:['Monday','Pull data','Format','Send'], o:'4 hrs/week saved'},
+  {cat:'support', label:'Support', h:'Support Ticket Triage', u:'ai-support-desk', p:'Tickets are classified, routed and acknowledged the moment they arrive, so urgent issues never wait.', st:['Ticket','AI urgency','Route','Auto-reply'], o:'First response in seconds'},
+  {cat:'support', label:'Support', h:'WhatsApp AI Assistant', u:'whatsapp-ai-assistant', p:'Answers FAQs, books appointments and captures leads on WhatsApp around the clock, then hands off to a human.', st:['Message','AI answers','Book or capture','Handoff'], o:'Replies 24/7'},
+  {cat:'sales', label:'Sales', h:'AI Proposal Generator', u:'inbound-sales-engine', p:'Deal notes and CRM data become a branded proposal draft in minutes, ready for a quick review.', st:['Deal stage','AI drafts','Review','Sent'], o:'Proposal 2 hours → 10 minutes'},
+  {cat:'sales', label:'E-commerce', h:'Shopify Store Automation', p:'COD orders confirmed on WhatsApp, carts recovered and product listings written by AI, all inside your store.', st:['Order','WhatsApp confirm','Tag','Ship'], o:'Lower RTO, more checkouts', u:'shopify-automation'},
+];
+const IND = [
+  {n:'Clinics & dentists', why:'Patients message on WhatsApp at all hours. Missed messages and no-shows cost more than the software ever will.', items:['WhatsApp booking assistant','Appointment reminders to cut no-shows','Missed-call auto reply','Post-visit Google review request','Reports and prescriptions sent on WhatsApp','Daily schedule summary for staff'], inr:'₹35K–₹45K', usd:'$3,000–$4,000'},
+  {n:'Real estate', why:'Leads from portals go cold within minutes. The first agent to reply with a brochure usually wins the site visit.', items:['99acres, MagicBricks and Housing lead sync','Instant WhatsApp reply with brochure','Site-visit booking','Follow-up nurture for 30 days','Broker call summaries to CRM','Weekly pipeline report'], inr:'₹40K–₹50K', usd:'$3,500–$4,500'},
+  {n:'D2C e-commerce', why:'Cart drop-offs, fake COD orders and slow listings quietly eat your margin every day.', items:['Abandoned cart recovery on WhatsApp','COD order confirmation','Order status bot','AI product listing generator','Returns handling flow','Review collection'], inr:'₹45K–₹60K', usd:'$4,000–$5,500'},
+  {n:'CA & accounting firms', why:'Month-end is a chase for documents. Automation collects, reads and files them before the deadline rush.', items:['Client document collection','GST deadline reminders','Invoice and receipt extraction','Bank reconciliation','Client query assistant','Deadline dashboard'], inr:'₹40K–₹55K', usd:'$3,500–$5,000'},
+  {n:'Agencies', why:'Every new client means the same setup, the same reports and the same proposals. Do it once, run it forever.', items:['Client onboarding','Weekly client reports','Content repurposing','AI proposal generator','Scope and hours alerts','Invoice and reminder flow'], inr:'₹40K–₹50K', usd:'$3,500–$4,500'},
+  {n:'Coaching & ed-tech', why:'Enquiries peak in the evening and fees slip through. Parents expect updates without anyone typing them.', items:['Enquiry assistant on WhatsApp','Demo-class booking','Fee reminders','Attendance alerts to parents','Doubt-solving bot on course notes','Batch reports'], inr:'₹35K–₹45K', usd:'$3,000–$4,000'},
+];
+const PLANS = {
+  INR:[
+    {n:'Starter', d:'One workflow that removes your most painful manual task.', a:'₹15K', s:'from', r:'Care plan from ₹3K/month', f:['1 workflow with an AI step','Up to 3 tool integrations','Retries and error alerts','Written docs and video walkthrough','14 days of support'], c:'Start with one'},
+    {n:'Growth', tag:'Most popular', d:'An industry pack or a connected sales engine.', a:'₹40K', s:'from', r:'Care plan from ₹8K/month', f:['Up to 4 connected workflows','2 AI steps with approvals','Automation server set up in your account','CRM, WhatsApp and Slack connected','30 days of support'], c:'Book an audit', feat:1},
+    {n:'Scale', d:'Multi-channel support and a full automation layer.', a:'₹1L', s:'from', r:'Care plan from ₹25K/month', f:['8+ workflows across teams','Multi-channel AI support','Reporting dashboard','Priority fixes and monitoring','Quarterly improvement review'], c:'Talk to us'}],
+  USD:[
+    {n:'Starter', d:'One workflow that removes your most painful manual task.', a:'$1,500', s:'from', r:'Care plan from $200/month', f:['1 workflow with an AI step','Up to 3 tool integrations','Retries and error alerts','Written docs and video walkthrough','14 days of support'], c:'Start with one'},
+    {n:'Growth', tag:'Most popular', d:'An industry pack or a connected sales engine.', a:'$3,500', s:'from', r:'Care plan from $500/month', f:['Up to 4 connected workflows','2 AI steps with approvals','Automation server set up in your account','CRM, WhatsApp and Slack connected','30 days of support'], c:'Book an audit', feat:1},
+    {n:'Scale', d:'Multi-channel support and a full automation layer.', a:'$6,000', s:'from', r:'Care plan from $1,000/month', f:['8+ workflows across teams','Multi-channel AI support','Reporting dashboard','Priority fixes and monitoring','Quarterly improvement review'], c:'Talk to us'}]
+};
+
+/* ---------- live console ---------- */
+let cur = 0, stepI = -1, timer, runs = 1284, rec = 3, hrs = 17.5;
+const tabs = $('#ctabs');
+WF.forEach((w, i) => {
+  const b = document.createElement('button');
+  b.className = 'tab'; b.role = 'tab'; b.textContent = w.tab; b.setAttribute('aria-selected', i === 0);
+  b.onclick = () => selectWF(i);
+  tabs.appendChild(b);
+});
+function renderFlow() {
+  const w = WF[cur];
+  $('#wfName').textContent = w.name; $('#wfOut').textContent = w.out;
+  $('#flow').innerHTML = w.steps.map(([ic, t, s, ai]) =>
+    `<div class="node${ai ? ' ai' : ''}"><span class="ic">${ic}</span><div><div class="t">${t}</div><div class="s">${s}</div></div><span class="st mono">idle</span></div>`).join('');
+}
+function now() { return new Date().toTimeString().slice(0, 8); }
+function log(msg, cls, lab) {
+  const el = $('#log'), r = document.createElement('div');
+  r.className = 'log-row';
+  r.innerHTML = `<span class="time">${now()}</span><span>${msg}</span><span class="badge ${cls}">${lab}</span>`;
+  el.prepend(r);
+  while (el.children.length > 9) el.lastChild.remove();
+}
+function tick() {
+  const w = WF[cur], nodes = $$('#flow .node');
+  if (stepI >= 0 && nodes[stepI]) { nodes[stepI].classList.remove('active'); nodes[stepI].classList.add('done'); nodes[stepI].querySelector('.st').textContent = 'ok'; }
+  stepI++;
+  if (stepI >= nodes.length) {
+    runs++; hrs += w.mins / 60;
+    log(`${w.name} · run complete`, 'b-ok', 'ok');
+    updStats();
+    stepI = -1;
+    setTimeout(() => nodes.forEach(n => { n.classList.remove('done'); n.querySelector('.st').textContent = 'idle'; }), 500);
+    return;
+  }
+  const n = nodes[stepI], [, t, , ai] = w.steps[stepI];
+  n.classList.add('active'); n.querySelector('.st').textContent = 'running';
+  if (Math.random() < 0.08) { rec++; log(`${t.toLowerCase()} · retry 1/3`, 'b-retry', 'retried'); updStats(); }
+  else log(t.toLowerCase(), ai ? 'b-ai' : (/approval|validated/i.test(w.steps[stepI][2]) ? 'b-wait' : 'b-ok'), ai ? 'ai' : 'ok');
+}
+function updStats() {
+  $('#sRuns').textContent = runs.toLocaleString(); $('#sErr').textContent = rec; $('#sHrs').textContent = hrs.toFixed(1);
+  $('#runCount').textContent = runs.toLocaleString() + ' runs';
+}
+function selectWF(i) {
+  cur = i; stepI = -1;
+  $$('#ctabs .tab').forEach((b, j) => b.setAttribute('aria-selected', j === i));
+  renderFlow(); log(`switched to ${WF[i].name}`, 'b-ai', 'live');
+}
+renderFlow(); updStats();
+for (let k = 0; k < 4; k++) log(['webhook received', 'ai extract · small model', 'crm upsert', 'notify · slack'][k], k === 1 ? 'b-ai' : 'b-ok', k === 1 ? 'ai' : 'ok');
+timer = setInterval(tick, reduce ? 2400 : 1100);
+// rotate processes automatically until the user picks one
+let auto = setInterval(() => selectWF((cur + 1) % WF.length), 9000);
+tabs.addEventListener('click', () => clearInterval(auto), {once:true});
+
+/* ---------- marquee ---------- */
+
+/* ---------- services ---------- */
+$('#svcGrid').innerHTML = SVC.map(s => `<a href="services/${s.u}.html" class="card reveal" data-tilt data-cat="${s.cat}">
+  <span class="cat">${s.label}</span><h3>${s.h}</h3><p>${s.p}</p>
+  <ul class="steps">${s.st.map(x => `<li>${x}</li>`).join('')}</ul>
+  <span class="out">${s.o}</span></a>`).join('');
+$$('.filter').forEach(b => b.onclick = () => {
+  $$('.filter').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $$('#svcGrid .card').forEach(c => c.classList.toggle('hide', b.dataset.f !== 'all' && c.dataset.cat !== b.dataset.f));
+});
+/* ---------- currency (shared by ROI + pricing) ---------- */
+let cur$ = 'INR';
+function setCur(c) {
+  cur$ = c;
+  $$('[data-cur],[data-pcur]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.cur || b.dataset.pcur) === c));
+  renderInd(indI); renderPlans(); calc();
+}
+$$('[data-cur],[data-pcur]').forEach(b => b.onclick = () => setCur(b.dataset.cur || b.dataset.pcur));
+
+/* ---------- industries ---------- */
+let indI = 0;
+$('#indList').innerHTML = IND.map((d, i) => `<button class="ind-btn" role="tab" aria-selected="${i === 0}" data-i="${i}"><span>${d.n}</span><span aria-hidden="true">→</span></button>`).join('');
+$$('.ind-btn').forEach(b => b.onclick = () => renderInd(+b.dataset.i));
+function renderInd(i) {
+  indI = i; const d = IND[i];
+  $$('.ind-btn').forEach((b, j) => b.setAttribute('aria-selected', j === i));
+  $('#indPanel').innerHTML = `<span class="eyebrow">${d.n} pack</span><h3>${d.items.length} workflows, one system.</h3>
+    <p class="why">${d.why}</p><div class="pack">${d.items.map(x => `<div>${x}</div>`).join('')}</div>
+    <div class="ind-foot"><div class="ind-price">${cur$ === 'INR' ? d.inr : d.usd}<span>one-time build, plus a monthly care plan</span></div>
+    <a href="#contact" class="btn btn-primary">Get this pack</a></div>`;
+}
+
+/* ---------- pricing ---------- */
+function renderPlans() {
+  $('#prices').innerHTML = PLANS[cur$].map(p => `<div class="plan${p.feat ? ' top' : ''}">
+    ${p.tag ? `<span class="tag">${p.tag}</span>` : ''}<h3>${p.n}</h3><p class="desc">${p.d}</p>
+    <div class="amt"><small>${p.s} </small>${p.a}</div><div class="ret">${p.r}</div>
+    <ul>${p.f.map(x => `<li>${x}</li>`).join('')}</ul>
+    <a href="#contact" class="btn ${p.feat ? 'btn-primary' : 'btn-ghost'}">${p.c}</a></div>`).join('');
+}
+
+/* ---------- ROI ---------- */
+const RATE = {INR:[150, 2500], USD:[10, 120]}, BUILD = {INR:40000, USD:3500};
+const fmt = (v, c = cur$) => c === 'INR'
+  ? '₹' + (v >= 1e7 ? (v / 1e7).toFixed(2) + 'Cr' : v >= 1e5 ? (v / 1e5).toFixed(1) + 'L' : Math.round(v).toLocaleString('en-IN'))
+  : '$' + Math.round(v).toLocaleString('en-US');
+function rateVal() { const [lo, hi] = RATE[cur$]; return Math.round(lo + (hi - lo) * $('#rate').value / 100); }
+function calc() {
+  const h = +$('#hrs').value, p = +$('#ppl').value, r = rateVal(), a = +$('#auto').value / 100;
+  const hm = h * p * 4.33 * a, save = hm * r;
+  $('#hrsO').textContent = h + ' hrs'; $('#pplO').textContent = p; $('#rateO').textContent = fmt(r); $('#autoO').textContent = Math.round(a * 100) + '%';
+  $('#save').textContent = fmt(save); $('#hrsSaved').textContent = Math.round(hm).toLocaleString();
+  $('#yearly').textContent = fmt(save * 12);
+  const pb = BUILD[cur$] / save;
+  $('#payback').textContent = save <= 0 ? '—' : pb < 1 ? Math.max(1, Math.round(pb * 30)) + ' days' : pb.toFixed(1) + ' months';
+  $('#fte').textContent = (hm / 173).toFixed(1);
+  $$('input[type=range]').forEach(i => i.style.setProperty('--p', ((i.value - i.min) / (i.max - i.min) * 100) + '%'));
+}
+$$('input[type=range]').forEach(i => i.oninput = calc);
+
+observeReveals(); // cards rendered above need the shared reveal observer
+setCur('INR');
+</script>
+</body>
+</html>

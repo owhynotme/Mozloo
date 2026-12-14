@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');addEventListener('load',()=>{if(!window.observeReveals)document.documentElement.classList.remove('js')})</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work | Example Automation Builds | Mozloo</title>
+<meta name="description" content="Example automation systems Mozloo builds: WhatsApp assistants, invoice extraction, lead routing, onboarding, collections and reporting, each with the number it moves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=72dc1d32">
+</head>
+<body>
+
+<nav id="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a href="index.html" class="logo" aria-label="Mozloo home"><span class="logo-mark" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V6l8 8 8-8v12"/></svg></span>Mozloo</a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Work</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a>
+    </div>
+    <a href="#contact" class="btn btn-primary nav-cta">Book a free audit</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</nav>
+
+<main>
+<!-- HERO -->
+<section class="page-hero">
+  <div class="glow-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="ph-grid">
+      <div>
+        <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Work</span></nav>
+        <h1>Systems we build, <span class="grad">with the number each one moves.</span></h1>
+        <p class="lead">Twelve example builds across healthcare, e-commerce, finance, real estate and SaaS. Each names the business type, the stack and the outcome it is measured on, so you can see exactly what you would get.</p>
+        <div class="ctas"><a href="#contact" class="btn btn-primary">Book a free audit</a><a href="#ledger" class="btn btn-ghost">Scan the builds table</a></div>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <span class="ring" style="inset:6% 8%" data-speed="0.1"></span>
+        <div class="bot" data-bot></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECORD -->
+<section style="padding:0 0 40px">
+  <div class="wrap">
+    <div class="roi">
+      <div class="outcomes reveal" style="grid-template-columns:repeat(2,1fr)">
+        <div><b><span data-count="12">0</span></b><span>example builds on this page</span></div>
+        <div><b><span data-count="7">0</span></b><span>industries covered</span></div>
+        <div><b><span data-count="25">0</span>+</b><span>tools connected across the builds</span></div>
+        <div><b><span data-count="7">0</span> days</b><span>fastest build to go live</span></div>
+      </div>
+      <div class="panel reveal">
+        <span class="eyebrow">Most used across the builds</span>
+        <div class="stack-bars">
+    <!-- STACK:START -->
+    <div class="sbar"><span>Google Workspace</span><div class="tr"><div class="fl" style="--w:92%"></div></div><span>11/12</span></div><div class="sbar"><span>OpenAI / Claude</span><div class="tr"><div class="fl" style="--w:67%"></div></div><span>8/12</span></div><div class="sbar"><span>WhatsApp API</span><div class="tr"><div class="fl" style="--w:50%"></div></div><span>6/12</span></div><div class="sbar"><span>Slack</span><div class="tr"><div class="fl" style="--w:50%"></div></div><span>6/12</span></div><div class="sbar"><span>Razorpay</span><div class="tr"><div class="fl" style="--w:33%"></div></div><span>4/12</span></div><div class="sbar"><span>Shopify</span><div class="tr"><div class="fl" style="--w:25%"></div></div><span>3/12</span></div>
+    <!-- STACK:END -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEDGER -->
+<section id="ledger">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Builds ledger</span><h2 class="h2">Every build, <br>in one table.</h2></div>
+      <div class="filters" role="group" aria-label="Filter by industry" id="lfilters"></div>
+    </div>
+    <div class="ledger-wrap reveal">
+      <table class="ledger">
+        <thead><tr><th>No.</th><th>Business</th><th>System</th><th>Stack</th><th>Outcome measured</th></tr></thead>
+        <tbody id="lbody">
+    <!-- LEDGER:START -->
+    <tr data-ind="Healthcare"><td class="no">01</td><td>Multi-branch clinic<span class="ind">Healthcare</span></td>
+     <td><a class="sys" href="work/clinic-whatsapp-assistant.html">WhatsApp Appointment Assistant</a><span class="ex">Example</span></td>
+     <td><div class="tags"><span>WhatsApp Business API</span><span>OpenAI</span><span>Google Calendar</span><span>Google Sheets</span></div></td><td class="res">Bookings handled 24/7</td></tr><tr data-ind="E-commerce"><td class="no">02</td><td>D2C fashion brand<span class="ind">E-commerce</span></td>
+     <td><a class="sys" href="work/d2c-cod-cart-recovery.html">COD Confirmation &amp; Cart Recovery</a><span class="ex">Example</span></td>
+     <td><div class="tags"><span>Shopify</span><span>WhatsApp Business API</span><span>Razorpay</span><span>Google Sheets</span></div></td><td class="res">RTO cut on COD orders</td></tr><tr data-ind="Finance"><td class="no">03</td><td>Accounting firm<span class="ind">Finance</span></td>
+     <td><a class="sys" href="work/invoice-extraction-tally.html">Invoice &amp; Receipt Extraction to Tally</a><span class="ex">Example</span></td>
+     <td><div class="tags"><span>Gmail</span><span>OpenAI Vision</span><span>Tally</span><span>Slack</span><span>Google Drive</span></div></td><td class="res">Under 90 s per invoice</td></tr><tr data-ind="Real estate"><td class="no">04</td><td>Residential developer<span class="ind">Real estate</span></td>
+     <td><a class="sys" href="work/real-estate-portal-leads.html">Portal Lead Sync &amp; Instant Brochure</a><span class="ex">Example</span></td>
+     <td><div class="tags"><span>99acres</span><span>MagicBricks</span><span>WhatsApp Business API</span><span>Zoho CRM</span><span>Google Calendar</span></div></td><td class="res">First reply under 1 minute</td></tr><tr data-ind="SaaS"><td class="no">05</td><td>B2B SaaS company<span class="ind">SaaS</span></td>
+     <td><a class="sys" href="work/saas-lead-scoring.html">Lead Scoring &amp; CRM Routing</a><span class="ex">Example</span></td>
+     <td><div class="tags"><span>Website form</span><span>Claude</span><span>HubSpot</span><span>Slack</span><span>Gmail</span></div></td><td class="res">Lead response 4 hours → 8 minutes</td></tr><tr data-ind="Services"><td class="no">06</td><td>Marketing agency<span class="ind">Services</span></td>
+     <td><a class="sys" href="work/agency-client-onboarding.html">Client Onboarding Autopilot</a><span class="ex">Example</span></td>
+     <td><div class="tags"><span>E-sign</span><span>Gmail</span><span>Google Drive</span><span>Slack</span><span>Notion</span><span>Razorpay</span></div></td><td class="res">Onboarding 3 days → 4 hours</td></tr><tr data-ind="Finance"><td class="no">07</td><td>Wholesale distributor<span class="ind">Finance</span></td>
+     <td><a class="sys" href="work/distributor-collections.html">Payment Reminders &amp; Collections</a><span class="ex">Example</span></td>
+     <td><div class="tags"><span>Zoho Books</span><span>WhatsApp Business API</span><span>Gmail</span><span>Razorpay</span><span>Slack</span></div></td><td class="res">Collection rate up 35%</td></tr><tr data-ind="SaaS"><td class="no">08</td><td>SaaS operations team<span class="ind">SaaS</span></td>
+     <td><a class="sys" href="work/monday-report-builder.html">Monday Report Builder</a><span class="ex">Example</span></td>
+     <td><div class="tags"><span>Stripe</span><span>HubSpot</span><span>PostgreSQL</span><span>OpenAI</span><span>Notion</span><span>Slack</span></div></td><td class="res">4 hours a week of reporting removed</td></tr><tr data-ind="E-commerce"><td class="no">09</td><td>Online store support team<span class="ind">E-commerce</span></td>
+     <td><a class="sys" href="work/ecommerce-ticket-triage.html">Ticket Triage &amp; Auto-Acknowledge</a><span class="ex">Example</span></td>
+     <td><div class="tags"><span>Freshdesk</span><span>Gmail</span><span>WhatsApp Business API</span><span>Claude</span><span>Shopify</span><span>Slack</span></div></td><td class="res">First response hours → seconds</td></tr><tr data-ind="Education"><td class="no">10</td><td>Coaching institute<span class="ind">Education</span></td>
+     <td><a class="sys" href="work/coaching-enquiry-fees.html">Enquiry Assistant &amp; Fee Reminders</a><span class="ex">Example</span></td>
+     <td><div class="tags"><span>WhatsApp Business API</span><span>OpenAI</span><span>Google Sheets</span><span>Razorpay</span><span>Google Calendar</span></div></td><td class="res">Fee follow-ups fully automated</td></tr><tr data-ind="E-commerce"><td class="no">11</td><td>Ethnic wear store<span class="ind">E-commerce</span></td>
+     <td><a class="sys" href="work/shopify-listing-generator.html">AI Product Listing Generator</a><span class="ex">Example</span></td>
+     <td><div class="tags"><span>OpenAI Vision</span><span>Google Drive</span><span>Airtable</span><span>Shopify</span></div></td><td class="res">Listing 20 min → 2 min</td></tr><tr data-ind="Services"><td class="no">12</td><td>Recruitment agency<span class="ind">Services</span></td>
+     <td><a class="sys" href="work/recruitment-resume-screening.html">Resume Screening Pipeline</a><span class="ex">Example</span></td>
+     <td><div class="tags"><span>Gmail</span><span>OpenAI</span><span>Google Drive</span><span>Google Sheets</span><span>Calendly</span></div></td><td class="res">Shortlist in minutes</td></tr>
+    <!-- LEDGER:END -->
+        </tbody>
+      </table>
+    </div>
+    <p class="disclaim">These are example builds that show the scope and typical outcome of each system. Outcomes are the targets each build is designed and measured against. Client case studies with their own figures will be added here as projects ship.</p>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Featured</span><h2 class="h2">Four builds, <br>before and after.</h2></div>
+      <p class="lead" style="margin:0;max-width:420px">Each one shows a different kind of system: a sales engine, document processing, onboarding and a WhatsApp assistant.</p></div>
+    <div class="feat-list">
+
+      <article class="feat">
+        <div class="fl-l">
+          <div class="big-n">8 min</div><p class="cap">lead response, down from 4 hours</p>
+          <h3>Lead Scoring &amp; CRM Routing<span class="ex">Example</span></h3><p class="who">B2B SaaS · Sales</p>
+          <div class="tags"><span>Claude</span><span>HubSpot</span><span>Slack</span><span>Gmail</span></div><a href="work/saas-lead-scoring.html" class="go" style="display:inline-block;margin-top:14px;color:var(--violet)">Read the build →</a>
+          <div class="pbr"><div><em>Problem</em>Inbound leads sat in a shared inbox for hours.</div><div><em>Built</em>AI scoring, enrichment and Slack routing to the right rep.</div><div><em>Result</em>Every lead answered within minutes and logged in HubSpot.</div></div>
+        </div>
+        <div class="fl-r">
+          <div class="cmp">
+            <div><label><span>Before</span><span>4 hours</span></label><div class="tr"><div class="fl before" style="--w:100%"></div></div></div>
+            <div><label><span>After</span><span>8 minutes</span></label><div class="tr"><div class="fl after" style="--w:4%"></div></div></div>
+          </div>
+          <div class="pipe"><span>Form</span><i>→</i><span>AI score</span><i>→</i><span>Slack</span><i>→</i><span>HubSpot</span></div>
+        </div>
+      </article>
+
+      <article class="feat">
+        <div class="fl-l">
+          <div class="big-n">90%</div><p class="cap">less time per invoice</p>
+          <h3>Invoice &amp; Receipt Extraction to Tally<span class="ex">Example</span></h3><p class="who">Accounting firm · Finance</p>
+          <div class="tags"><span>Gmail</span><span>OpenAI Vision</span><span>Tally</span><span>Slack</span></div><a href="work/invoice-extraction-tally.html" class="go" style="display:inline-block;margin-top:14px;color:var(--violet)">Read the build →</a>
+          <div class="pbr"><div><em>Problem</em>Staff typed 500+ invoices a month by hand.</div><div><em>Built</em>Extraction with GST checks and a Slack approval step.</div><div><em>Result</em>Entries posted to Tally; only exceptions reach a person.</div></div>
+        </div>
+        <div class="fl-r">
+          <div class="cmp">
+            <div><label><span>Before</span><span>12 min per invoice</span></label><div class="tr"><div class="fl before" style="--w:100%"></div></div></div>
+            <div><label><span>After</span><span>under 90 seconds</span></label><div class="tr"><div class="fl after" style="--w:12%"></div></div></div>
+          </div>
+          <div class="pipe"><span>Email / upload</span><i>→</i><span>AI extract</span><i>→</i><span>GST check</span><i>→</i><span>Tally</span></div>
+        </div>
+      </article>
+
+      <article class="feat">
+        <div class="fl-l">
+          <div class="big-n">4 hrs</div><p class="cap">client onboarding, down from 3 days</p>
+          <h3>Client Onboarding Autopilot<span class="ex">Example</span></h3><p class="who">Marketing agency · Operations</p>
+          <div class="tags"><span>Gmail</span><span>Notion</span><span>Slack</span><span>Razorpay</span></div><a href="work/agency-client-onboarding.html" class="go" style="display:inline-block;margin-top:14px;color:var(--violet)">Read the build →</a>
+          <div class="pbr"><div><em>Problem</em>Each new client meant 12 manual setup steps.</div><div><em>Built</em>Contract signature triggers every step, in order.</div><div><em>Result</em>Workspace, channel, board and kickoff ready the same day.</div></div>
+        </div>
+        <div class="fl-r">
+          <div class="cmp">
+            <div><label><span>Before</span><span>3 days</span></label><div class="tr"><div class="fl before" style="--w:100%"></div></div></div>
+            <div><label><span>After</span><span>4 hours</span></label><div class="tr"><div class="fl after" style="--w:6%"></div></div></div>
+          </div>
+          <div class="pipe"><span>Signed</span><i>→</i><span>Welcome</span><i>→</i><span>Workspace</span><i>→</i><span>Kickoff</span></div>
+        </div>
+      </article>
+
+      <article class="feat">
+        <div class="fl-l">
+          <div class="big-n">24/7</div><p class="cap">bookings and replies on WhatsApp</p>
+          <h3>WhatsApp Appointment Assistant<span class="ex">Example</span></h3><p class="who">Multi-branch clinic · Healthcare</p>
+          <div class="tags"><span>WhatsApp API</span><span>OpenAI</span><span>Google Calendar</span><span>Google Sheets</span></div><a href="work/clinic-whatsapp-assistant.html" class="go" style="display:inline-block;margin-top:14px;color:var(--violet)">Read the build →</a>
+          <div class="pbr"><div><em>Problem</em>Missed messages after hours and frequent no-shows.</div><div><em>Built</em>AI booking assistant with reminders and staff handoff.</div><div><em>Result</em>Patients book any time; reminders target 30% fewer no-shows.</div></div>
+        </div>
+        <div class="fl-r">
+          <div class="cmp">
+            <div><label><span>No-shows before</span><span>baseline</span></label><div class="tr"><div class="fl before" style="--w:100%"></div></div></div>
+            <div><label><span>Target after</span><span>−30%</span></label><div class="tr"><div class="fl after" style="--w:70%"></div></div></div>
+          </div>
+          <div class="pipe"><span>Message</span><i>→</i><span>AI answers</span><i>→</i><span>Book slot</span><i>→</i><span>Reminder</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HIRE FOR THE SAME -->
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Hire us for the same</span><h2 class="h2">The service behind <br>each build.</h2></div></div>
+    <div class="hire" data-stagger>
+    <!-- WHIRE:START -->
+    <a class="hcard" data-tilt href="services/whatsapp-ai-assistant.html"><span class="k">WhatsApp AI Assistant</span><h4>From ₹15K · $1,500</h4><p>A business that loses leads after hours.</p></a><a class="hcard" data-tilt href="services/invoice-processing.html"><span class="k">Invoice &amp; Document Processing</span><h4>From ₹25K · $2,500</h4><p>Firms processing up to 300 documents a month.</p></a><a class="hcard" data-tilt href="services/inbound-sales-engine.html"><span class="k">Inbound Sales Engine</span><h4>From ₹15K · $1,500</h4><p>Teams that just need speed to first reply.</p></a>
+    <!-- WHIRE:END -->
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top:40px">
+  <div class="wrap">
+    <div class="cta-box">
+            <div>
+        <span class="eyebrow">Free automation audit</span>
+        <h2 class="h2">Want one of these <br>for your business?</h2>
+        <p class="lead">Tell us which build is closest to what you need. We reply within one working day with a time for your free 30-minute audit.</p>
+        <div class="cta-bot" aria-hidden="true"><div class="bot" data-bot></div></div>
+      </div>
+      <div>
+        <form id="form" novalidate>
+          <div class="row2">
+            <input class="in" name="name" placeholder="Your name" autocomplete="name" required aria-label="Your name">
+            <input class="in" name="email" type="email" placeholder="Work email" autocomplete="email" required aria-label="Work email">
+          </div>
+          <div class="row2">
+            <input class="in" name="company" placeholder="Company" autocomplete="organization" aria-label="Company">
+            <select class="in" name="topic" aria-label="Closest build" id="buildSel"><option value="">Closest build?</option></select>
+          </div>
+          <textarea class="in" name="msg" placeholder="Describe the manual process in a few lines" aria-label="Describe the process"></textarea>
+          <div class="err-msg" id="err" role="alert"></div>
+          <button class="btn btn-white" type="submit" style="justify-content:center">Request my free audit</button>
+        </form>
+        <div class="ok-msg" id="ok" role="status">Thanks! We'll reply within one working day to book your audit.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:320px"><a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V6l8 8 8-8v12"/></svg></span>Mozloo</a>
+        <p style="color:var(--muted);font-size:14px;margin-top:14px">AI automation systems for teams in India and abroad.</p></div>
+      <div class="foot-cols">
+        <div><h5>Services</h5><a href="services.html">All services</a><a href="services/crm-automation.html">CRM automation</a><a href="services/whatsapp-ai-assistant.html">WhatsApp AI</a><a href="services.html#audit">Automation audit</a></div>
+        <div><h5>Company</h5><a href="work.html">Work</a><a href="index.html#industries">Industries</a><a href="index.html#pricing">Pricing</a><a href="#contact">Contact</a></div>
+      </div>
+    </div>
+    <div class="copy"><span>© <span class="yr"></span> Mozloo. All rights reserved.</span><span>WhatsApp · HubSpot · Zoho · Tally · Shopify · OpenAI</span></div>
+  </div>
+</footer>
+<script src="assets/site.js?v=72dc1d32"></script>
+<script>
+// filter the generated builds table by industry
+const rows = $$('#lbody tr'), inds = ['All', ...new Set(rows.map(r => r.dataset.ind))];
+$('#lfilters').innerHTML = inds.map((x, i) => `<button class="filter" aria-pressed="${i === 0}" data-f="${x}">${x}</button>`).join('');
+$$('#lfilters .filter').forEach(btn => btn.onclick = () => {
+  $$('#lfilters .filter').forEach(x => x.setAttribute('aria-pressed', x === btn));
+  rows.forEach(r => r.hidden = btn.dataset.f !== 'All' && r.dataset.ind !== btn.dataset.f);
+});
+$('#buildSel').insertAdjacentHTML('beforeend', rows.map(r => `<option>${r.querySelector('.sys').textContent}</option>`).join('') + '<option>Something else</option>');
+</script>
+</body>
+</html>
